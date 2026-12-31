@@ -16,7 +16,7 @@ Cesty sú relatívne ku koreňu webu /achatova/. Pri odovzdaní má rozcestník 
 
 - detska/ – Detská izba, 6 variantov a 12 pohľadov.
 - technicka/ – Technická miestnosť, 3 varianty a 9 pohľadov.
-- kuchyna-obyvacka/ – Kuchyňa & obývačka, jedna pripravovaná galéria. Odkaz aktivuj až po jej zverejnení.
+- kuchyna-obyvacka/ – Kuchyňa & obývačka, 8 variantov a 8 záberov zo sedačky (sofa). Identifikátory kombinujú D4-S, D4-R, D7-S alebo D7-R s príponou -K6 alebo -K3.
 
 V koreni sú index.html, style.css, gallery.js, .nojekyll a AGENTS.md. Každá publikovaná galéria má vlastný index.html, originálne rendery v renders/ a menšie náhľady v preview/. Rovnakú štruktúru použi aj pre nové miestnosti.
 
@@ -37,7 +37,7 @@ Zachovaj parametre variant a view aj funkciu Zdieľať. Existujúce odkazy musia
 - /achatova/detska/?variant=1C&view=okno
 - /achatova/technicka/?variant=D&view=stred
 
-Pre spoločnú galériu používaj tento plánovaný formát.
+Aktuálny príklad je /achatova/kuchyna-obyvacka/?variant=D4-S-K6&view=sofa. Pre ďalšie kombinácie používaj tento plánovaný formát.
 
 - /achatova/kuchyna-obyvacka/?variant=D7-A-K6&view=sofa
 - /achatova/kuchyna-obyvacka/?variant=D7-A-K6&view=kuchyna

@@ -1,8 +1,13 @@
 const rooms = {
   detska: {name:'Detská izba', variants:['1','1B','1C','2A','2B','3'], views:['dvere','okno'], ext:'png'},
-  technicka: {name:'Technická miestnosť', variants:['A','C','D'], views:['dvere','stred','bojler'], ext:'jpg'}
+  technicka: {name:'Technická miestnosť', variants:['A','C','D'], views:['dvere','stred','bojler'], ext:'jpg'},
+  'kuchyna-obyvacka': {
+    name:'Kuchyňa & obývačka',
+    variants:['D4-S-K6','D4-S-K3','D4-R-K6','D4-R-K3','D7-S-K6','D7-S-K3','D7-R-K6','D7-R-K3'],
+    views:['sofa'], ext:'jpg'
+  }
 }
-const labels = {dvere:'Od dverí',okno:'Od okna',stred:'Zo stredu',bojler:'K bojleru'}
+const labels = {sofa:'Zo sedačky',dvere:'Od dverí',okno:'Od okna',stred:'Zo stredu',bojler:'K bojleru'}
 const paths = {
   arrow:'M5 12h14m-7-7 7 7-7 7', back:'M19 12H5m7-7-7 7 7 7',
   grid:'M3 3h7v7H3z M14 3h7v7h-7z M3 14h7v7H3z M14 14h7v7h-7z',
@@ -19,14 +24,16 @@ const id = location.pathname.split('/').filter(p=>rooms[p]).pop()
 const room = rooms[id]
 const pill = (key,label) => `<button aria-label="${label}" title="${label}">${icon(key)}</button>`
 if (!room) {
-  nav.innerHTML = '<span class="dot"></span>2 galérie &nbsp; / &nbsp; 21 pohľadov'
+  const galleries = Object.values(rooms)
+  const count = r => r.variants.length * r.views.length
+  const total = galleries.reduce((sum,r)=>sum+count(r),0)
+  nav.innerHTML = `<span class="dot"></span>${galleries.length} galérie &nbsp; / &nbsp; ${total} pohľadov`
   main.innerHTML = `<div class="heading"><div><small>Galéria interiéru</small><h1>Miestnosti</h1></div>
     <div class="switch">${pill('grid','Mriežka')}${pill('list','Zoznam')}</div></div>
     <div class="cards">${Object.entries(rooms).map(([key,r])=>`
-      <a class="card" href="${key}/"><img src="${key}/preview/${r.variants[0]}-dvere.jpg" alt="">
-      <div><h2>${r.name}</h2><span>${r.variants.length===6?'6 variantov · 12 pohľadov':'3 varianty · 9 pohľadov'}</span></div>
-      <mark>${icon('arrow')}</mark></a>`).join('')}</div>
-    <div class="soon"><div>${icon('sofa')}<h3>Kuchyňa &amp; obývačka</h3><span>Pripravujeme</span></div></div>`
+      <a class="card" href="${key}/"><img src="${key}/preview/${r.variants[0]}-${r.views[0]}.jpg" alt="">
+      <div><h2>${r.name}</h2><span>${r.variants.length} ${r.variants.length===3?'varianty':'variantov'} · ${count(r)} pohľadov</span></div>
+      <mark>${icon('arrow')}</mark></a>`).join('')}</div>`
   const buttons = main.querySelectorAll('button')
   function layout(i) {
     main.classList.toggle('rows',i===1)
@@ -42,6 +49,10 @@ if (!room) {
     <aside><small>Variant</small><div class="choices"></div><small>Pohľad</small><div class="views"></div></aside></div>`
   dialog.innerHTML = `<img><div>${pill('back','Predchádzajúci variant')}<span></span>${pill('arrow','Ďalší variant')}${pill('close','Zavrieť')}</div>`
   const choices = main.querySelector('.choices'), cameras = main.querySelector('.views')
+  if (id==='kuchyna-obyvacka') {
+    choices.classList.add('living')
+    choices.insertAdjacentHTML('afterend','<p id="details" aria-live="polite"></p>')
+  }
   const share = document.querySelector('#share')
   let variant,view,timer
   function select(v,c) {
@@ -53,6 +64,13 @@ if (!room) {
     const params = new URLSearchParams(location.search)
     variant = variants.includes(params.get('variant')) ? params.get('variant') : variants[0]
     view = views.includes(params.get('view')) ? params.get('view') : views[0]
+    if (id==='kuchyna-obyvacka') {
+      const [side,model,sofa]=variant.split('-')
+      const stove=model==='S'?'Stovax Riva2 40':'Rizzoli X 50 V'
+      const position=side==='D4'?'vpravo pri komíne':'vľavo pri kuchyni'
+      const seat=sofa==='K6'?'Dve leňošky':'Jedna leňoška'
+      document.querySelector('#details').textContent=seat+' · '+stove+' '+position
+    }
     const caption = variant+' · '+labels[view]
     document.title = name+' · '+caption+' | Achátová'
     for(const img of document.querySelectorAll('img:not(.views img)')){

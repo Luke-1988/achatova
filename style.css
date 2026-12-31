@@ -86,3 +86,5 @@ h3{font-size:22px}
 }
 @media(max-width:365px){h1{font-size:36px}nav .dot{display:none}.brand{font-size:21px}h2{font-size:22px}}
 @media(prefers-reduced-motion:reduce){.card img{transition:none}}
+.choices.living{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));margin-bottom:10px}
+#details{font-size:14px;line-height:1.5;margin:0 0 24px}
