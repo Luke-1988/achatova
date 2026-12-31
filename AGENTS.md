@@ -1,0 +1,65 @@
+# Achátová 4 – spoločný projekt a pravidlá údržby
+
+Pokračuj v návrhu miestnosti, ktorú riešime v tejto konverzácii. Zachovaj dohodnuté rozmery, geometriu, materiály, varianty a požiadavky. Pri každej relevantnej zmene udržuj spoločnú galériu aktuálnu.
+
+## Projekt
+
+- Repozitár – https://github.com/Luke-1988/achatova
+- Verejná galéria – https://luke-1988.github.io/achatova/
+- Lokálny priečinok vo Windows – %USERPROFILE%\Documents\ChatGPT\ACHATOVA 4
+- Predvolená vetva – master
+- GitHub Pages automaticky publikuje z koreňa vetvy master.
+
+## Rozcestník a štruktúra
+
+Cesty sú relatívne ku koreňu webu /achatova/. Pri odovzdaní má rozcestník tri položky.
+
+- detska/ – Detská izba, 6 variantov a 12 pohľadov.
+- technicka/ – Technická miestnosť, 3 varianty a 9 pohľadov.
+- kuchyna-obyvacka/ – Kuchyňa & obývačka, jedna pripravovaná galéria. Odkaz aktivuj až po jej zverejnení.
+
+V koreni sú index.html, style.css, gallery.js, .nojekyll a AGENTS.md. Každá publikovaná galéria má vlastný index.html, originálne rendery v renders/ a menšie náhľady v preview/. Rovnakú štruktúru použi aj pre nové miestnosti.
+
+## Kuchyňa & obývačka
+
+Kuchyňa a obývačka tvoria jeden otvorený priestor. Používaj jeden spoločný 3D model, súradnicový systém, položku na rozcestníku a galériu. Nevytváraj samostatné galérie pre kuchyňu a obývačku.
+
+- Zachovaj nadväznosť geometrie, podláh, materiálov, osvetlenia a vybavenia vo všetkých záberoch.
+- Zmenu v jednej časti premietni do všetkých záberov, kde ju vidno, aj z druhej časti priestoru.
+- Pri porovnávaní variantov zachovaj pozície a orientáciu kamier aj ohniskové vzdialenosti.
+- Podporuj dohodnuté kombinácie kuchyne, obývačky, krbu a ďalších prvkov. Každá kombinácia má stabilný identifikátor.
+- Pri zmene pohľadu zachovaj variant celého priestoru. Pri zmene variantu zachovaj pohľad.
+
+## Priame odkazy
+
+Zachovaj parametre variant a view aj funkciu Zdieľať. Existujúce odkazy musia fungovať aj po aktualizácii.
+
+- /achatova/detska/?variant=1C&view=okno
+- /achatova/technicka/?variant=D&view=stred
+
+Pre spoločnú galériu používaj tento plánovaný formát.
+
+- /achatova/kuchyna-obyvacka/?variant=D7-A-K6&view=sofa
+- /achatova/kuchyna-obyvacka/?variant=D7-A-K6&view=kuchyna
+- /achatova/kuchyna-obyvacka/?variant=D7-A-K6&view=krb
+- /achatova/kuchyna-obyvacka/?variant=D7-A-K6&view=celok
+
+## Spolupráca a aktualizácie
+
+1. Zdrojom aktuálneho stavu je GitHub. Pred úpravami skontroluj štruktúru projektu, AGENTS.md, aktívnu vetvu a git status. Ak je to bezpečné, na vetve master spusti git pull --ff-only origin master.
+2. Súbežne pracuje viacero konverzácií. Zachovaj cudzie úpravy aj rozpracované súbory. Nepoužívaj force push ani deštruktívny reset. Pri konflikte najprv porovnaj zmeny oboch strán.
+3. Dohodnuté finálne rendery ulož v pôvodnom rozlíšení ako samostatné súbory. Vytvor optimalizované náhľady. Nevkladaj obrázky do HTML cez Base64. Načítavaj iba potrebné zábery a náhľady.
+4. Aktualizuj definície variantov a pohľadov, rozcestník, počty a stav galérií. Zachovaj existujúce varianty, pokiaľ výslovne neurčím inak. Pri zmene štruktúry aktualizuj aj AGENTS.md.
+5. Zachovaj slovenčinu, jednotný dizajn, navigáciu, responzívne rozloženie, zväčšenie obrázkov a zdieľanie.
+6. Pred publikovaním over obrázky, náhľady, prepínanie všetkých variantov a pohľadov, priame odkazy, mobilné zobrazenie aj ostatné galérie.
+7. Skontroluj git status a git diff. Pridaj iba vlastné súbory a zmeny súvisiace s úlohou. Skontroluj git diff --cached a vytvor zrozumiteľný commit.
+8. Pred odoslaním over novšie zmeny na origin/master a bezpečne ich zapracuj. Potom spusti git push origin master.
+9. Over úspešné nasadenie konkrétneho commitu na GitHub Pages a funkčnosť živého webu. Pošli mi priamy odkaz na výsledok.
+
+Na commit, push a publikovanie dohodnutých finálnych renderov a súvisiacich aktualizácií galérie máš moje priebežné povolenie. Nepýtaj sa naň pri každej aktualizácii znova.
+
+## Súkromie a prístup
+
+Repozitár aj web sú verejné. Bez môjho výslovného súhlasu nezverejňuj originálne fotografie domu alebo rodiny, osobné údaje, stavebnú dokumentáciu, kompletné pôdorysy, zdrojové modely Blenderu ani citlivé dokumenty.
+
+Ak nemáš prístup k lokálnym súborom, modelom alebo GitHubu, povedz mi, čo konkrétne chýba a čo zostáva nedokončené. Publikovanie potvrď až po overení.

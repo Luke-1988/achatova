@@ -21,7 +21,7 @@ h1,h2,h3{font:normal clamp(44px,5vw,74px)/1.04 Georgia,serif;letter-spacing:-.04
 .switch button,dialog button{width:42px;height:40px;border-radius:30px}
 button:hover{background:#e5e9df}
 button[aria-pressed=true],#share{color:white;background:var(--ink)}
-.cards,.soon,.viewer{display:grid;grid-template-columns:1fr 1fr;gap:24px}
+.cards,.viewer{display:grid;grid-template-columns:1fr 1fr;gap:24px}
 .card{position:relative;display:flex;align-items:end;justify-content:space-between;overflow:hidden;border-radius:18px;isolation:isolate;color:white;aspect-ratio:1.36;padding:clamp(20px,2.4vw,36px);background:#555}
 .card img,.card:after{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2;transition:transform .5s}
 .card:after{content:'';background:linear-gradient(transparent 40%,#101610bd);z-index:-1}
@@ -35,7 +35,7 @@ mark svg{width:24px;height:24px}
 .soon svg{width:32px;height:32px;stroke-width:1.25}
 h3{font-size:27px}
 .soon span{margin-left:auto;background:#edeFE7;padding:7px 13px;border-radius:22px;font-size:13px;color:#596752}
-.rows .cards,.rows .soon{grid-template-columns:1fr}
+.rows .cards{grid-template-columns:1fr}
 .rows .card{aspect-ratio:auto;min-height:180px}
 .rows .card:after{background:linear-gradient(90deg,#101610cf,transparent)}
 #share{padding:13px 20px;border-radius:32px;font-size:15px}
@@ -56,7 +56,7 @@ dialog button{background:#ffffff20}
 dialog button:hover{background:#ffffff40}
 body:has(dialog[open]){overflow:hidden}
 @media(max-width:850px){
-.cards,.soon,.viewer{grid-template-columns:1fr;gap:16px}
+.cards,.viewer{grid-template-columns:1fr;gap:16px}
 .soon{margin-top:16px}
 .photo{height:auto}
 .photo img{height:auto;max-height:53svh}
@@ -78,7 +78,8 @@ nav,nav a{font-size:12px;gap:5px}
 .card{aspect-ratio:1.23;padding:18px}
 .card span{font-size:13px}
 mark{width:38px;height:38px}
-.soon>div{padding:18px 14px;gap:10px}
+.soon>div{display:grid;grid-template-columns:auto 1fr;padding:18px 14px;gap:8px 12px}
+.soon>div span{grid-column:2;margin:0;justify-self:start}
 .soon span{font-size:11px;padding:6px 9px}
 .soon svg{width:24px}
 h3{font-size:22px}

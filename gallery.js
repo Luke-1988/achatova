@@ -8,7 +8,6 @@ const paths = {
   grid:'M3 3h7v7H3z M14 3h7v7h-7z M3 14h7v7H3z M14 14h7v7h-7z',
   list:'M3 5h3m4 0h11M3 12h3m4 0h11M3 19h3m4 0h11',
   sofa:'M4 11V8q0-3 3-3h10q3 0 3 3v3M5 18v2m14-2v2M6 14h12v-2a2 2 0 0 1 4 0v4q0 2-2 2H4q-2 0-2-2v-4a2 2 0 0 1 4 0Z',
-  kitchen:'M2 12h20M3 12v8h18v-8M12 12v8M6 15h3m6 0h3M5 12V6a2 2 0 0 1 4 0v1M14 4h7v5h-7z',
   share:'M8 12H3m9 3V3m-5 5 5-5 5 5M3 12v9h18v-9h-5',
   expand:'M3 9V3h6m6 0h6v6m0 6v6h-6m-6 0H3v-6',
   close:'M5 5l14 14M19 5 5 19'
@@ -20,15 +19,14 @@ const id = location.pathname.split('/').filter(p=>rooms[p]).pop()
 const room = rooms[id]
 const pill = (key,label) => `<button aria-label="${label}" title="${label}">${icon(key)}</button>`
 if (!room) {
-  nav.innerHTML = '<span class="dot"></span>2 miestnosti &nbsp; / &nbsp; 21 pohľadov'
+  nav.innerHTML = '<span class="dot"></span>2 galérie &nbsp; / &nbsp; 21 pohľadov'
   main.innerHTML = `<div class="heading"><div><small>Galéria interiéru</small><h1>Miestnosti</h1></div>
     <div class="switch">${pill('grid','Mriežka')}${pill('list','Zoznam')}</div></div>
     <div class="cards">${Object.entries(rooms).map(([key,r])=>`
       <a class="card" href="${key}/"><img src="${key}/preview/${r.variants[0]}-dvere.jpg" alt="">
       <div><h2>${r.name}</h2><span>${r.variants.length===6?'6 variantov · 12 pohľadov':'3 varianty · 9 pohľadov'}</span></div>
       <mark>${icon('arrow')}</mark></a>`).join('')}</div>
-    <div class="soon">${[['sofa','Obývačka'],['kitchen','Kuchyňa']].map(([key,name])=>`
-    <div>${icon(key)}<h3>${name}</h3><span>Pripravujeme</span></div>`).join('')}</div>`
+    <div class="soon"><div>${icon('sofa')}<h3>Kuchyňa &amp; obývačka</h3><span>Pripravujeme</span></div></div>`
   const buttons = main.querySelectorAll('button')
   function layout(i) {
     main.classList.toggle('rows',i===1)
