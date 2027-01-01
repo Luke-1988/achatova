@@ -19,7 +19,7 @@ Cesty sú relatívne ku koreňu webu /achatova/. Pri odovzdaní má rozcestník 
 
 - detska/ – Detská izba, 6 variantov a 12 pohľadov.
 - technicka/ – Technická miestnosť, 3 varianty a 9 pohľadov.
-- kuchyna-obyvacka/ – Kuchyňa & obývačka, 30 variantov vrátane osvetlenia a 218 záberov. Skupina Krby má 8 záberov zo sedačky (3840 × 2400), archív má 154 pôvodných pohľadov, D7-A má 8 a séria L má 48 (1152 × 720).
+- kuchyna-obyvacka/ – Kuchyňa & obývačka, 30 variantov vrátane osvetlenia a 278 záberov. Každý variant má dva nové pohľady od kuchynskej linky (60 záberov, 1536 × 960). Skupina Krby má 8 záberov zo sedačky (3840 × 2400), archív má 154 pôvodných pohľadov, D7-A má 8 a séria L má 48 (1152 × 720).
 
 V koreni sú index.html, style.css, gallery.js, .nojekyll a AGENTS.md. Každá publikovaná galéria má vlastný index.html, originálne rendery v renders/ a menšie náhľady v preview/. Rovnakú štruktúru použi aj pre nové miestnosti.
 

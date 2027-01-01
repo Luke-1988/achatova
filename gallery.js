@@ -9,7 +9,12 @@ const layouts = {}
 for (const v of livingVariants) (layouts[v[0]] ??= []).push(v)
 const families = Object.keys(layouts).sort()
 const angles = ['sofa','kuchyna','vstup','celok','jedalen','salon','chodba','hala','stol','roh','navrat','terasa','pevna']
+const kitchenViews = ['sporak','drez']
 function available(v) {
+  const [first,...rest]=originalViews(v)
+  return [first,...kitchenViews,...rest]
+}
+function originalViews(v) {
   if (fire.includes(v)) return ['sofa']
   if (d7.includes(v)) return ['sofa','vstup','kuchyna','hlbka']
   if (seriesL.includes(v)) return ['sofa','vstup','kuchyna','okno','krb','terasa']
@@ -25,7 +30,7 @@ const rooms = {
   }
 }
 const labels = {
-  krb:'Pri krbe', hlbka:'Z hĺbky kuchyne', kuchyna:'Z kuchyne', vstup:'Od vstupu', celok:'Celkový pohľad', jedalen:'K jedálni',
+  sporak:'Od sporáka', drez:'Od drezu', krb:'Pri krbe', hlbka:'Z hĺbky kuchyne', kuchyna:'Z kuchyne', vstup:'Od vstupu', celok:'Celkový pohľad', jedalen:'K jedálni',
   salon:'Cez obývačku', chodba:'Z chodby', hala:'Z haly', stol:'Od stola',
   roh:'Z jedálenského kúta', navrat:'K chodbe', terasa:'Od terasy', pevna:'Pevná kamera K6',
   sofa:'Zo sedačky',dvere:'Od dverí',okno:'Od okna',stred:'Zo stredu',bojler:'K bojleru'}
@@ -136,15 +141,24 @@ if (!room) {
       const stove=model==='S'?'Stovax Riva2 40':'Rizzoli X 50 V'
       const position=side==='D4'?'vpravo pri komíne':'vľavo pri kuchyni'
       const seat=sofa==='K6'?'Dve leňošky':'Jedna leňoška'
-      document.querySelector('#details').textContent=isFire
-        ? '4K · '+seat+' · '+stove+' '+position+' · TV 70″'+(variant.startsWith('D4-R')?' · Kolízia s dverami pri otvorení na 90°.':'')
-        : isL ? (side==='L3'?'Jedna leňoška':'Dve leňošky')+' · '+(light==='den'?'Deň':'Večer')+' · 6 pohľadov'
-        : d7.includes(variant) ? seat+' · Stred TV '+(sofa==='K3'?'38,1':'50,6')+' cm vpravo · 4 pohľady'
+      const detail=document.querySelector('#details')
+      detail.textContent=isFire
+        ? seat+' · '+stove+' '+position+' · TV 70″'+(variant.startsWith('D4-R')?' · Kolízia s dverami pri otvorení na 90°.':'')
+        : isL ? (side==='L3'?'Jedna leňoška':'Dve leňošky')+' · '+(light==='den'?'Deň':'Večer')+' · '+views.length+' pohľadov'
+        : d7.includes(variant) ? seat+' · Stred TV '+(sofa==='K3'?'38,1':'50,6')+' cm vpravo · '+views.length+' pohľadov'
         : 'Archív · '+side+' · TV '+model+'″ · '+views.length+' pohľadov'
+      const kitchen=kitchenViews.includes(view)
+      if (kitchen) {
+        const note=document.createElement('span')
+        note.className='sightline'
+        note.textContent='Oči 157 cm · záber 90° · smer do obývačky'
+        if(!archive.includes(variant)) note.textContent+=' · rekonštrukcia podľa návrhu'
+        detail.append(note)
+      }
       const link=main.querySelector('.original')
       link.href='renders/'+variant+'-'+view+'.'+ext
-      link.textContent='Otvoriť originál ↗　'+(isFire?'3840 × 2400':'1152 × 720')
-      main.querySelector('aside small:last-of-type').textContent=isFire?'Pohľad':'Pohľady'
+      link.textContent='Otvoriť originál ↗　'+(kitchen?'1536 × 960':isFire?'4K · 3840 × 2400':'1152 × 720')
+      main.querySelector('aside small:last-of-type').textContent='Pohľady'
     }
     const caption = (isL ? variant.slice(0,4)+(light==='den'?' · Deň':' · Večer') : variant)+' · '+viewLabel(view)
     document.title = name+' · '+caption+' | Achátová'

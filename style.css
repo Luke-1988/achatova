@@ -117,3 +117,6 @@ dialog.actual div{position:fixed;bottom:0;left:0;right:0;background:#19281fc9}
 .lighting:not([hidden]){display:flex;gap:4px;padding:4px;background:#e8ebe2;border-radius:22px;margin-bottom:12px}
 .lighting button{flex:1;min-height:34px;border-radius:18px;font-size:14px}
 .open-room .groups{grid-template-columns:repeat(6,minmax(0,1fr))}
+
+.sightline{display:block;color:#52644f;margin-top:5px;font-size:13px}
+.open-room .views button{min-width:0}
