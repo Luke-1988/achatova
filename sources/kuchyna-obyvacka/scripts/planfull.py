@@ -1,0 +1,8 @@
+p=open('sixplan.py').read().replace('1760,2440','1760,1400').replace('[True,False]','[True]').replace('A     Terrace-side L bench + 3 chairs','Full-length L bench   /   Six places').replace('1650,4410,1800','870,4410,2580').replace('2930,3550,520,865','2930,2600,520,1815').replace('1650,4860,1800','870,4860,2580').replace('3380,3550,70,1380','3380,2600,70,2330').replace('1970,4650','1490,4650').replace('2580,4650','2350,4650').replace("label(645,5135,'Terrace doors   190',24,t,True)","""label(140,5160,'Opening leaf',24,t,True)
+ line((870,4975),(1600,4975),b,7)
+ dim(870,5110,1600,5110,'73',0,80,b)
+ label(2430,5140,'Glazing behind bench',25,b,True)
+ dim(2580,3310,2930,3310,'35',0,-90,t)
+ label(3170,3020,'233',27,c,True)
+ label(1920,4680,'258',27,c,True)""").replace('180 × 138','258 × 233').replace('Six-seat-plans.png','Full-L-plan.png')
+exec(p.replace('2800,2600,2800,Y-500','2720,2600,2720,Y-500').replace(',195,0,t)',',-170,0,t)'))

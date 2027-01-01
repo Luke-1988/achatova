@@ -72,8 +72,20 @@ Repozitár aj web sú verejné. Bez môjho výslovného súhlasu nezverejňuj or
 
 Ak nemáš prístup k lokálnym súborom, modelom alebo GitHubu, povedz mi, čo konkrétne chýba a čo zostáva nedokončené. Publikovanie potvrď až po overení.
 
+## Spoločný priečinok sources
+
+- Všetky zdrojové modely, skripty, pracovné verzie, štúdie a dokumentáciu ukladaj do `sources/<miestnosť>/`. Pre kuchyňu a obývačku používaj iba `sources/kuchyna-obyvacka/`. Technická miestnosť používa `sources/technicka/` a detská izba `sources/detska/`. Priečinok vytvor až s prvými zdrojmi. Nevytváraj ďalšiu kópiu v `zdroje/`.
+- Pred presunom zdrojov z inej vetvy over zmeny ostatných autorov. Po presune oprav relatívne odkazy a otestuj opätovné zostavenie. Modely a zdroje zostávajú verejné v repozitári. Nepridávaj ich do `public-files.txt`.
+- Pri každej úprave udržuj zdroje a aktuálnu galériu spolu. Zábery určené pre web patria do priečinkov miestností mimo `sources/`. Nevkladaj pracovné kópie, osobné fotografie, stavebné podklady domu, prístupové údaje ani zálohy automaticky.
+
+## Zdroje kuchyne a obývačky
+
+- Vlastník povolil uložiť Blender modely, skripty, pôdorysy riešeného priestoru a pracovné verzie z tejto konverzácie do [sources/kuchyna-obyvacka/](sources/kuchyna-obyvacka/README.md). Súhlas nepokrýva pôvodné fotografie domu a rodiny ani kompletnú stavebnú dokumentáciu.
+- Pre všetky kombinácie zachovaj okrem uvedených pohľadov aj `sporak` a `drez`. Kamery smerujú z miesta človeka pri linke do obývačky. Predmetom porovnania je aj prekážka vo výhľade. Neodstraňuj vysoké skrine, neposúvaj kameru do uličky a nezväčšuj obraz výrezom. Výška očí 157 cm, vodorovný uhol 90°, presné súradnice v scripts/kitchen_views.py.
+- Nové zábery D a L sú rekonštrukcie. Šesť základných pohľadov série L generuje scripts/lounge.py zo scén models/rebuilt s rovnakými kamerami pre všetky varianty. Pôvodné obrázky, podvarianty, svetlo a URL uchovaj. Pred výmenou obrázka používaného archívnou šablónou uchovaj pôvodné bajty v histórii, aktualizuj cestu v šablóne a over kontrolný súčet.
+
 ## Zdroje technickej miestnosti
 
-- Vlastník výslovne povolil verejné uloženie modelov A, C a D a pracovných materiálov technickej miestnosti z tejto konverzácie do [zdroje/technicka/](zdroje/technicka/README.md). Táto výnimka sa týka iba týchto materiálov a ich aktualizácií. Ostatné pravidlá súkromia zostávajú v platnosti.
+- Vlastník výslovne povolil verejné uloženie modelov A, C a D a pracovných materiálov technickej miestnosti z tejto konverzácie do [sources/technicka/](sources/technicka/README.md). Táto výnimka sa týka iba týchto materiálov a ich aktualizácií. Ostatné pravidlá súkromia zostávajú v platnosti.
 - Pri zmene technickej miestnosti aktualizuj dotknuté zdroje, dokumentáciu, porovnania a rendery spolu s galériou. Postup a mapovanie záberov sú v README.md v priečinku zdrojov. Udržuj zhodu finálnych JPG v zdrojoch a galérii. Pri aktualizácii skontroluj aj náhľady a zachovaj pôvodné priame odkazy.
 - Nepublikuj automaticky celý pracovný priečinok, logy, spustiteľné binárky ani záložné súbory Blenderu.

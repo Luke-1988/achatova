@@ -1,0 +1,47 @@
+exec(open('dims.py').read().split("label(1620")[0])
+im=Image.new("RGB",(1760,2440),"#faf9f5");d=ImageDraw.Draw(im)
+for B in [True,False]:
+ H=175 if B else 1340
+ def p(x,y):return round(228+.338*x),round(H+(y-2000)*.305) if False else round(H+(y-2000)*.315)
+ def p(x,y):return round(240+.304*x),round(H+(y-2000)*.304)
+ label(1700,1640,'A     Terrace-side L bench + 3 chairs' if B else 'B     6 individual chairs',44,c,True)
+ label(1700,1850,'Two seats per long side, one per end    /    Dimensions in cm',24,t)
+ rect(3450,2000,90,3020,c);rect(-540,4930,240,90,c);rect(1600,4930,1850,90,c);rect(-300,4930,1900,90,'#badce2')
+ rect(0,2000,715,400,o);rect(-530,2130,530,270,o)
+ label(355,2190,'Tall units')
+ rect(1950,2000,1500,600,s)
+ label(2700,2280,'Peninsula   150 × 60',25,c,True)
+ dim(715,2220,1950,2220,'123.5')
+ line((-300,4930),(-300,4080),t,6);d.arc([p(-1150,4080),p(550,5780)],270,360,t,3)
+ label(645,5135,'Terrace doors   190',24,t,True)
+ label(-226,3070,'Living room',22,t)
+ def seat(x,y,n,angle=None):
+  if angle!=None:
+   W,D=(460,440) if angle in ['N','S'] else (440,460)
+   d.rounded_rectangle([p(x-W/2,y-D/2),p(x+W/2,y+D/2)],radius=18,fill='#d4d7d5',outline=c,width=2)
+   if angle=='N':rect(x-220,y-260,440,80,c)
+   if angle=='S':rect(x-220,y+180,440,80,c)
+   if angle=='W':rect(x-260,y-220,80,440,c)
+   if angle=='E':rect(x+180,y-220,80,440,c)
+  d.ellipse([p(x-106,y-106),p(x+106,y+106)],fill=t)
+  label(x,y,str(n),29,'white',True)
+ X,Y=(870,3550) if B else (500,3315)
+ if B:
+  rect(1650,4410,1800,520,'#98b299');rect(2930,3550,520,865,'#98b299')
+  rect(1650,4860,1800,70,'#456456');rect(3380,3550,70,1380,'#456456')
+  seat(1970,4650,5);seat(2580,4650,4);seat(3180,4000,3)
+ else:
+  seat(2840,3765,3,'E');seat(1980,4455,4,'S');seat(1120,4455,5,'S')
+ seat(X-240,Y+450,6,'W')
+ seat(X+620,Y-240,1,'N');seat(X+1480,Y-240,2,'N')
+ rect(X,Y,2100,900,'#e7c7a6')
+ label(X+1050,Y+450,'210 × 90',37,c,True)
+ for y,Y2,msg in [(2600,Y,'95' if B else '71.5'),(Y,Y+900,'90'),(Y+900,4930,'48' if B else '71.5')]:
+  dim(3700,y,3700,Y2,msg,196,0,b)
+  for j in (y,Y2):line((3450,j),(3770,j),b,2)
+ dim(2800,2600,2800,Y-500,'45' if B else '21.5',195,0,t)
+ if not B:
+  dim(2400,4715,2400,4930,'21.5',185,0,t)
+  dim(3100,3765,3450,3765,'35',0,-86,t)
+ label(1690,5380,'Bench   180 × 138 overall    /    52 deep    /    46 seat height' if B else 'Green dimensions show clear gaps with chairs in dining position.',25,c,True)
+im.save('Six-seat-plans.png')

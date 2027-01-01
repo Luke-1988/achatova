@@ -1,0 +1,4 @@
+*.blend binary
+*.template binary
+*.sh text eol=lf
+*.pdf binary
