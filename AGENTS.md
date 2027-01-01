@@ -19,7 +19,7 @@ Cesty sú relatívne ku koreňu webu /achatova/. Pri odovzdaní má rozcestník 
 
 - detska/ – Detská izba, 6 variantov a 12 pohľadov.
 - technicka/ – Technická miestnosť, 3 varianty a 9 pohľadov.
-- kuchyna-obyvacka/ – Kuchyňa a obývačka, 524 záberov. Priebežná dávka. Zobraz iba hotové zábery podľa ready. Cieľ je 30 podvariantov, 8 hlavných pohľadov, deň aj večer. A1 používa A-65, A-70, A-80 a A2 používa A2-65, A2-70, A2-80. Pôvodné odkazy a archív ponechaj.
+- kuchyna-obyvacka/ – Kuchyňa a obývačka, 541 záberov. Priebežná dávka. Zobraz iba hotové zábery podľa ready. Cieľ je 30 podvariantov, 8 hlavných pohľadov, deň aj večer. A1 používa A-65, A-70, A-80 a A2 používa A2-65, A2-70, A2-80. Pôvodné odkazy a archív ponechaj.
 
 V koreni sú index.html, style.css, gallery.js, .nojekyll a AGENTS.md. Každá publikovaná galéria má vlastný index.html, originálne rendery v renders/ a menšie náhľady v preview/. Rovnakú štruktúru použi aj pre nové miestnosti.
 
