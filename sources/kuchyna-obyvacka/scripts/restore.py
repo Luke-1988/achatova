@@ -11,7 +11,10 @@ args=parser.parse_args()
 args.out.mkdir(parents=True,exist_ok=True)
 def insert(m):
     mode=m[1].decode()
-    path=(repo/m[2].decode()).resolve()
+    raw=m[2].decode()
+    if raw.startswith('kuchyna-obyvacka/renders/'):
+        raw='obyvacka/renders/'+raw.split('/')[-1]
+    path=(repo/raw).resolve()
     if not path.is_relative_to(repo):raise ValueError(path)
     data=path.read_bytes()
     if mode=='base64':return base64.b64encode(data)

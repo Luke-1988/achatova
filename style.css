@@ -128,3 +128,11 @@ dialog.actual div{position:fixed;bottom:0;left:0;right:0;background:#19281fc9}
 .open-room #details{margin-bottom:14px}
 @media(min-width:851px){.open-room .photo{aspect-ratio:1.6;height:auto;align-self:start}}
 @media(max-width:850px){.open-room aside>.views button{min-height:44px}}
+
+.cook aside .choices button{height:auto;min-height:40px;padding:7px;line-height:1.2}
+.cook .past{margin:0 0 12px}
+.cook .views span{min-width:0;overflow-wrap:anywhere}
+.cook .source{display:block;font-size:13px;margin:20px 0}
+.cook .views img{object-fit:contain}
+@media(min-width:851px){.cook .photo{position:sticky;top:18px}.cook .original{position:sticky;top:calc(18px + min(42vw,550px));background:var(--bg)}}
+@media(max-width:850px){.cook .choices{grid-template-columns:repeat(2,minmax(0,1fr))}}

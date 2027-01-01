@@ -15,17 +15,18 @@ Pokračuj v návrhu miestnosti, ktorú riešime v tejto konverzácii. Zachovaj d
 
 ## Rozcestník a štruktúra
 
-Cesty sú relatívne ku koreňu webu /achatova/. Pri odovzdaní má rozcestník tri položky.
+Cesty sú relatívne ku koreňu webu /achatova/. Pri odovzdaní má rozcestník štyri položky.
 
 - detska/ – Detská izba, 6 variantov a 12 pohľadov.
 - technicka/ – Technická miestnosť, 3 varianty a 9 pohľadov.
-- kuchyna-obyvacka/ – Kuchyňa & obývačka, 30 podvariantov, každý s režimami Deň a Večer a 8 hlavnými pohľadmi. Spolu 480 hlavných záberov a 100 archívnych. Zachovaj poradie sofa, vstup, kuchyna, sporak, drez, celok, jedalen, terasa. Režim osvetlenia uchovaj pri zmene dispozície aj podvariantu. Pre A, B, D, I a K je deň bez prípony a večer má príponu -vecer. L má -den a -vecer. Archívne odkazy nesmú nahradiť hlavné pohľady.
+- kuchyna/ – Kuchyňa a jedáleň, 7 tém s 50 zábermi a výkresmi plus 65 archívnych verzií.
+- obyvacka/ – Obývačka, 30 podvariantov, každý s režimami Deň a Večer a 8 hlavnými pohľadmi. Spolu 480 hlavných záberov a 100 archívnych. Zachovaj poradie sofa, vstup, kuchyna, sporak, drez, celok, jedalen, terasa. Režim osvetlenia uchovaj pri zmene dispozície aj podvariantu. Pre A, B, D, I a K je deň bez prípony a večer má príponu -vecer. L má -den a -vecer. Archívne odkazy nesmú nahradiť hlavné pohľady.
 
 V koreni sú index.html, style.css, gallery.js, _config.yml a AGENTS.md. Každá publikovaná galéria má vlastný index.html, originálne rendery v renders/ a menšie náhľady v preview/. Rovnakú štruktúru použi aj pre nové miestnosti.
 
 ## Kuchyňa & obývačka
 
-Kuchyňa a obývačka tvoria jeden otvorený priestor. Používaj jeden spoločný 3D model, súradnicový systém, položku na rozcestníku a galériu. Nevytváraj samostatné galérie pre kuchyňu a obývačku.
+Kuchyňa a obývačka tvoria jeden otvorený priestor. Používaj jeden spoločný 3D model a súradnicový systém. Na rozcestníku majú samostatné položky a galérie kuchyna/ a obyvacka/. Pôvodná adresa kuchyna-obyvacka/ presmeruje na obyvacka/ a zachová parametre aj fragment. Kuchyňa má vlastné tematické skupiny v studies. Náhľady sú JPG, pôvodné rendery zostávajú v PNG alebo JPG.
 
 - Zachovaj nadväznosť geometrie, podláh, materiálov, osvetlenia a vybavenia vo všetkých záberoch.
 - Zmenu v jednej časti premietni do všetkých záberov, kde ju vidno, aj z druhej časti priestoru.
@@ -37,6 +38,8 @@ Kuchyňa a obývačka tvoria jeden otvorený priestor. Používaj jeden spoločn
 
 Zachovaj parametre variant a view aj funkciu Zdieľať. Existujúce odkazy musia fungovať aj po aktualizácii.
 
+- /achatova/kuchyna/?variant=dub&view=oak-dining-final
+- /achatova/obyvacka/?variant=A2-65&view=sofa
 - /achatova/detska/?variant=1C&view=okno
 - /achatova/technicka/?variant=D&view=stred
 

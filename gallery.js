@@ -20,11 +20,13 @@ function extras(v) {
   return []
 }
 function available(v) { return [...angles,...extras(v)] }
+const studies = {"linka":{"name":"Kuchynská linka","views":{"kitchen-v2":["Od jedálne","png"],"kitchen":["Prvá verzia","png"],"kuchyna":["Štúdia linky","png"],"k2":["Pracovná doska","jpg"],"kv":["Pohľad spredu","jpg"],"terrace-angle-v":["Od terasy","jpg"],"kuchyna-nacrt":["Náčrt linky","png"],"kuchyna-polostrov":["Polostrov","png"],"kuchyna-jedalen":["Kuchyňa a jedáleň","png"],"clearances":["Odstupy","png"]}},"dub":{"name":"Dubová lavica","views":{"oak-dining-final":["Od vstupu","png"],"oak-kitchen-final":["Z kuchyne","png"],"living-room-wide-v":["Širší záber","jpg"],"quick":["Celá zostava","jpg"],"bench-study":["Rozmery","png"],"b2":["Alternatíva","jpg"]}},"stol":{"name":"Stôl a stoličky","views":{"six-chairs-view":["Šesť stoličiek","png"],"dining-v2":["Stôl pri stene","png"],"dining":["Pôvodný stôl","jpg"],"six-seat-plans":["Porovnanie","png"],"sp":["Možnosti sedenia","jpg"],"spreview":["Prehľad návrhov","jpg"]}},"lavica":{"name":"Lavica do L","views":{"full-l-view":["Dlhá lavica","png"],"from-kitchen-view":["Z kuchyne","png"],"terrace-l-view":["Od terasy","png"],"bench":["Krátka lavica","jpg"],"side":["Zboku","jpg"],"l-bench":["Verzia L","png"],"l-side":["Verzia L zboku","png"],"full-l-plan":["Dlhá lavica · plán","png"],"bench-plan":["Krátka lavica · plán","png"],"bp":["Rozmery I","jpg"],"bp2":["Rozmery II","jpg"]}},"priehlady":{"name":"Výhľady a priechody","views":{"view-hob-v":["Od sporáka","jpg"],"view-sink-v":["Od drezu","jpg"],"view-peninsula-v":["Od polostrova","jpg"],"view-entry-v":["Od vstupu","jpg"],"priechod":["Priechod","png"],"threshold-v2":["Prah","png"],"living-v2":["Pohľad na dvere","png"],"living":["Od stola","jpg"]}},"koncepty":{"name":"Úvodné koncepty","views":{"koncept-1":["Od stola","png"],"koncept-2":["Pozdĺž linky","png"],"koncept-3":["Od jedálne","png"]}},"podorysy":{"name":"Pracovné výkresy","views":{"check":["Priechod","png"],"fp":["Lavica I","jpg"],"pf":["Lavica II","jpg"],"prev":["Odstupy","png"],"test":["Štúdia","jpg"],"tail":["Detail","jpg"]}},"dub-test":{"name":"Dub a svetlo","views":{"oak-dining-bm":["Oak dining bm","jpg"],"oak-dining-bm-16":["Oak dining bm","png"],"oak-dining-clean":["Oak dining clean","png"],"oak-dining-final-18":["Oak dining final","jpg"],"oak-dining-nl":["Oak dining nl","jpg"],"oak-dining-nl-20":["Oak dining nl","png"],"oak-dining-preview":["Oak dining preview","jpg"],"oak-dining-render":["Oak dining render","png"],"oak-dining-v":["Oak dining v","jpg"],"oak-dining-view":["Oak dining view","png"],"oak-dining":["Oak dining","png"],"oak-kitchen-bm":["Oak kitchen bm","jpg"],"oak-kitchen-bm-28":["Oak kitchen bm","png"],"oak-kitchen-clean":["Oak kitchen clean","png"],"oak-kitchen-final-30":["Oak kitchen final","jpg"],"oak-kitchen-nl":["Oak kitchen nl","jpg"],"oak-kitchen-nl-32":["Oak kitchen nl","png"],"oak-kitchen-oak":["Oak kitchen oak","png"],"oak-kitchen-preview":["Oak kitchen preview","jpg"],"oak-kitchen-render":["Oak kitchen render","png"],"oak-kitchen-v":["Oak kitchen v","jpg"],"oak-kitchen-view":["Oak kitchen view","png"],"oak-kitchen":["Oak kitchen","png"]},"archive":true},"kamera-test":{"name":"Výhľady","views":{"terrace-angle-nl":["Terrace angle nl","png"],"terrace-angle-render":["Terrace angle render","png"],"terrace-angle":["Terrace angle","png"],"threshold":["Threshold","png"],"view-entry-nl":["View Entry nl","png"],"view-entry-render":["View Entry render","png"],"view-entry":["View Entry","png"],"view-hob-nl":["View Hob nl","png"],"view-hob-render":["View Hob render","png"],"view-hob":["View Hob","png"],"view-peninsula-nl":["View Peninsula nl","png"],"view-peninsula-render":["View Peninsula render","png"],"view-peninsula":["View Peninsula","png"],"view-sink-nl":["View Sink nl","png"],"view-sink-render":["View Sink render","png"],"view-sink":["View Sink","png"],"rev-counter":["rev Counter","png"],"rev-entry":["rev Entry","png"],"rev-hob":["rev Hob","png"],"rev-peninsula":["rev Peninsula","png"],"rev-sink":["rev Sink","png"]},"archive":true},"proces":{"name":"Ďalšie skúšky","views":{"bench-2":["Bench","png"],"dining-5":["Dining","png"],"from-kitchen":["From kitchen","jpg"],"from-kitchen-8":["From kitchen","png"],"full-l":["Full L","jpg"],"full-l-11":["Full L","png"],"side-41":["Side","png"],"six-chairs":["Six chairs","jpg"],"six-chairs-44":["Six chairs","png"],"terrace-l":["Terrace L","jpg"],"terrace-l-47":["Terrace L","png"],"living-101":["Living","png"],"living-room-wide-nl":["Living room wide nl","png"],"living-room-wide-render":["Living room wide render","png"],"living-room-wide":["Living room wide","png"],"testa":["testA","png"],"testb":["testB","png"],"testc":["testC","png"],"testd":["testD","png"],"teste":["testE","png"],"testf":["testF","png"]},"archive":true}}
 const rooms = {
   detska: {name:'Detská izba', variants:['1','1B','1C','2A','2B','3'], views:['dvere','okno'], ext:'png'},
   technicka: {name:'Technická miestnosť', variants:['A','C','D'], views:['dvere','stred','bojler'], ext:'jpg'},
-  'kuchyna-obyvacka': {
-    name:'Kuchyňa & obývačka',
+  kuchyna: { name:'Kuchyňa a jedáleň',variants:Object.keys(studies),views:['kitchen-v2'],ext:'jpg'},
+  obyvacka: {
+    name:'Obývačka',
     variants:livingVariants, views:angles, available, ext:'jpg'
   }
 }
@@ -50,14 +52,14 @@ const room = rooms[id]
 const pill = (key,label) => `<button aria-label="${label}" title="${label}">${icon(key)}</button>`
 if (!room) {
   const galleries = Object.values(rooms)
-  const count = r => r.variants.reduce((n,v)=>n+(r.available ? r.available(v) : r.views).length,0)
+  const count = r => r===rooms.kuchyna ? Object.values(studies).reduce((n,g)=>n+Object.keys(g.views).length,0) : r.variants.reduce((n,v)=>n+(r.available ? r.available(v) : r.views).length,0)
   const total = galleries.reduce((sum,r)=>sum+count(r),0)
   nav.innerHTML = `<span class="dot"></span>${galleries.length} galérie &nbsp; / &nbsp; ${total} pohľadov`
   main.innerHTML = `<div class="heading"><div><small>Galéria interiéru</small><h1>Miestnosti</h1></div>
     <div class="switch">${pill('grid','Mriežka')}${pill('list','Zoznam')}</div></div>
     <div class="cards">${Object.entries(rooms).map(([key,r])=>`
       <a class="card" href="${key}/"><img src="${key}/preview/${r.variants[0]}-${r.views[0]}.jpg" alt="">
-      <div><h2>${r.name}</h2><span>${r.available ? bases.length+' podvariantov · 8 pohľadov · deň a večer' : r.variants.length+' '+(r.variants.length===3?'varianty':'variantov')+' · '+count(r)+' pohľadov'}</span></div>
+      <div><h2>${r.name}</h2><span>${r===rooms.kuchyna?'7 tém · 50 záberov a výkresov · 65 v archíve':r.available ? bases.length+' podvariantov · 8 pohľadov · deň a večer' : r.variants.length+' '+(r.variants.length===3?'varianty':'variantov')+' · '+count(r)+' pohľadov'}</span></div>
       <mark>${icon('arrow')}</mark></a>`).join('')}</div>`
   const buttons = main.querySelectorAll('button')
   function layout(i) {
@@ -66,6 +68,81 @@ if (!room) {
   }
   buttons.forEach((b,i)=>b.onclick=()=>layout(i))
   layout(0)
+} else if(id==='kuchyna'){
+  const groups = Object.keys(studies)
+  const items = key=>Object.keys(studies[key].views)
+  nav.innerHTML='<a href="../">'+icon('back')+' Miestnosti</a>'
+  main.classList.add('open-room','cook')
+  main.innerHTML=`<div class="heading"><h1>Kuchyňa a jedáleň</h1><button id="share">${icon('share')}<span>Zdieľať</span></button></div>
+  <div class="viewer"><button class="photo" aria-label="Zväčšiť pohľad"><img><mark>${icon('expand')}</mark></button>
+  <aside><small>Téma</small><div class="choices"></div>
+  <details class="past"><summary>Archív pracovných verzií</summary><div class="choices"></div></details>
+  <p id="details"></p><small>Pohľady</small><div class="views"></div>
+  <a class="source" href="https://github.com/Luke-1988/achatova/tree/master/sources/kuchyna-obyvacka" target="_blank" rel="noopener">Zdrojové modely a výkresy ↗</a></aside>
+  <a class="original" target="_blank" rel="noopener">Otvoriť originál ↗</a></div>`
+  dialog.innerHTML=`<button class="zoom" aria-label="Skutočná veľkosť">1∶1</button><img><div>${pill('back','Predchádzajúci pohľad')}<span></span>${pill('arrow','Ďalší pohľad')}${pill('close','Zavrieť')}</div>`
+  let current,view,timer
+  const photo=main.querySelector('.photo'), full=main.querySelector('.original')
+  const share=main.querySelector('#share')
+  const remembered={}
+  const urlFor=(v,c)=>'?variant='+v+'&view='+c
+  function go(v,c){
+    history.pushState(null,'',urlFor(v,c))
+    draw()
+  }
+  function step(dir){
+    const list=items(current)
+    go(current,list[(list.indexOf(view)+dir+list.length)%list.length])
+  }
+  function draw(){
+    const query=new URLSearchParams(location.search)
+    current=groups.includes(query.get('variant')) ? query.get('variant') : groups[0]
+    const entry=studies[current]
+    const list=items(current)
+    view=list.includes(query.get('view')) ? query.get('view') : list[0]
+    remembered[current]=view
+    const [label,ext]=entry.views[view]
+    const title=entry.name+' · '+label
+    document.title=title+' | Achátová'
+    full.href='renders/'+current+'-'+view+'.'+ext
+    full.textContent='Otvoriť originál ↗'
+    const img=photo.querySelector('img')
+    img.onload=()=>{full.textContent='Otvoriť originál ↗　'+img.naturalWidth+' × '+img.naturalHeight}
+    for(const i of [img,dialog.querySelector('img')]){i.src=full.href;i.alt=title}
+    dialog.querySelector('span').textContent=title
+    main.querySelector('#details').textContent=title
+    main.querySelector('.past').open=!!entry.archive
+    main.querySelectorAll('.choices').forEach((el,i)=>{
+      const keys=groups.filter(k=>!!studies[k].archive===!!i)
+      el.innerHTML=keys.map(k=>`<button aria-pressed="${current===k}">${studies[k].name}</button>`).join('')
+      ;[...el.children].forEach((b,j)=>b.onclick=()=>go(keys[j],remembered[keys[j]]||items(keys[j])[0]))
+    })
+    const angles=main.querySelector('.views')
+    angles.innerHTML=list.map(c=>`<button aria-pressed="${view===c}"><img loading="lazy" src="preview/${current}-${c}.jpg" alt=""><span>${entry.views[c][0]}</span></button>`).join('')
+    ;[...angles.children].forEach((b,i)=>b.onclick=()=>go(current,list[i]))
+    share.querySelector('span').textContent='Zdieľať'
+  }
+  share.onclick=async()=>{
+    const url=new URL(urlFor(current,view),location.href).href
+    try{await navigator.clipboard.writeText(url);share.querySelector('span').textContent='Skopírované'
+      clearTimeout(timer);timer=setTimeout(()=>share.querySelector('span').textContent='Zdieľať',2200)
+    }catch{prompt('Odkaz na pohľad',url)}
+  }
+  photo.onclick=()=>dialog.showModal()
+  const [prev,next,close]=dialog.querySelectorAll('div button')
+  prev.onclick=()=>step(-1)
+  next.onclick=()=>step(1)
+  close.onclick=()=>dialog.close()
+  const zoom=dialog.querySelector('.zoom')
+  zoom.onclick=()=>{zoom.textContent=dialog.classList.toggle('actual')?'Prispôsobiť':'1∶1'}
+  dialog.onclose=()=>{dialog.classList.remove('actual');zoom.textContent='1∶1'}
+  window.onkeydown=e=>{
+    if(e.altKey||e.ctrlKey||e.metaKey)return
+    if(e.key==='ArrowRight')step(1)
+    if(e.key==='ArrowLeft')step(-1)
+  }
+  window.onpopstate=draw
+  draw()
 } else {
   const {name,variants,ext} = room
   const living = Boolean(room.available)

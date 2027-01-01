@@ -1,0 +1,630 @@
+{
+  "linka": {
+    "name": "Kuchynská linka",
+    "views": {
+      "kitchen-v2": [
+        "Od jedálne",
+        "png",
+        "history/Kitchen-v2.png"
+      ],
+      "kitchen": [
+        "Prvá verzia",
+        "png",
+        "history/Kitchen.png"
+      ],
+      "kuchyna": [
+        "Štúdia linky",
+        "png",
+        "history/Kuchyna.png"
+      ],
+      "k2": [
+        "Pracovná doska",
+        "jpg",
+        "history/k2.jpg"
+      ],
+      "kv": [
+        "Pohľad spredu",
+        "jpg",
+        "plans/kv.jpg"
+      ],
+      "terrace-angle-v": [
+        "Od terasy",
+        "jpg",
+        "history/Terrace-angle-v.jpg"
+      ],
+      "kuchyna-nacrt": [
+        "Náčrt linky",
+        "png",
+        "plans/Kuchyna-nacrt.png"
+      ],
+      "kuchyna-polostrov": [
+        "Polostrov",
+        "png",
+        "plans/Kuchyna-polostrov.png"
+      ],
+      "kuchyna-jedalen": [
+        "Kuchyňa a jedáleň",
+        "png",
+        "plans/Kuchyna-jedalen.png"
+      ],
+      "clearances": [
+        "Odstupy",
+        "png",
+        "plans/Clearances.png"
+      ]
+    }
+  },
+  "dub": {
+    "name": "Dubová lavica",
+    "views": {
+      "oak-dining-final": [
+        "Od vstupu",
+        "png",
+        "history/Oak-dining-Final.png"
+      ],
+      "oak-kitchen-final": [
+        "Z kuchyne",
+        "png",
+        "history/Oak-kitchen-Final.png"
+      ],
+      "living-room-wide-v": [
+        "Širší záber",
+        "jpg",
+        "history/Living-room-wide-v.jpg"
+      ],
+      "quick": [
+        "Celá zostava",
+        "jpg",
+        "history/quick.jpg"
+      ],
+      "bench-study": [
+        "Rozmery",
+        "png",
+        "plans/Bench-study.png"
+      ],
+      "b2": [
+        "Alternatíva",
+        "jpg",
+        "plans/b2.jpg"
+      ]
+    }
+  },
+  "stol": {
+    "name": "Stôl a stoličky",
+    "views": {
+      "six-chairs-view": [
+        "Šesť stoličiek",
+        "png",
+        "history/Six-chairs-view.png"
+      ],
+      "dining-v2": [
+        "Stôl pri stene",
+        "png",
+        "history/Dining-v2.png"
+      ],
+      "dining": [
+        "Pôvodný stôl",
+        "jpg",
+        "history/Dining.jpg"
+      ],
+      "six-seat-plans": [
+        "Porovnanie",
+        "png",
+        "plans/Six-seat-plans.png"
+      ],
+      "sp": [
+        "Možnosti sedenia",
+        "jpg",
+        "plans/sp.jpg"
+      ],
+      "spreview": [
+        "Prehľad návrhov",
+        "jpg",
+        "plans/spreview.jpg"
+      ]
+    }
+  },
+  "lavica": {
+    "name": "Lavica do L",
+    "views": {
+      "full-l-view": [
+        "Dlhá lavica",
+        "png",
+        "history/Full-L-view.png"
+      ],
+      "from-kitchen-view": [
+        "Z kuchyne",
+        "png",
+        "history/From-kitchen-view.png"
+      ],
+      "terrace-l-view": [
+        "Od terasy",
+        "png",
+        "history/Terrace-L-view.png"
+      ],
+      "bench": [
+        "Krátka lavica",
+        "jpg",
+        "history/Bench.jpg"
+      ],
+      "side": [
+        "Zboku",
+        "jpg",
+        "history/Side.jpg"
+      ],
+      "l-bench": [
+        "Verzia L",
+        "png",
+        "history/L-Bench.png"
+      ],
+      "l-side": [
+        "Verzia L zboku",
+        "png",
+        "history/L-Side.png"
+      ],
+      "full-l-plan": [
+        "Dlhá lavica · plán",
+        "png",
+        "plans/Full-L-plan.png"
+      ],
+      "bench-plan": [
+        "Krátka lavica · plán",
+        "png",
+        "plans/Bench-plan.png"
+      ],
+      "bp": [
+        "Rozmery I",
+        "jpg",
+        "plans/bp.jpg"
+      ],
+      "bp2": [
+        "Rozmery II",
+        "jpg",
+        "plans/bp2.jpg"
+      ]
+    }
+  },
+  "priehlady": {
+    "name": "Výhľady a priechody",
+    "views": {
+      "view-hob-v": [
+        "Od sporáka",
+        "jpg",
+        "history/View-Hob-v.jpg"
+      ],
+      "view-sink-v": [
+        "Od drezu",
+        "jpg",
+        "history/View-Sink-v.jpg"
+      ],
+      "view-peninsula-v": [
+        "Od polostrova",
+        "jpg",
+        "history/View-Peninsula-v.jpg"
+      ],
+      "view-entry-v": [
+        "Od vstupu",
+        "jpg",
+        "history/View-Entry-v.jpg"
+      ],
+      "priechod": [
+        "Priechod",
+        "png",
+        "history/Priechod.png"
+      ],
+      "threshold-v2": [
+        "Prah",
+        "png",
+        "history/Threshold-v2.png"
+      ],
+      "living-v2": [
+        "Pohľad na dvere",
+        "png",
+        "history/Living-v2.png"
+      ],
+      "living": [
+        "Od stola",
+        "jpg",
+        "history/Living.jpg"
+      ]
+    }
+  },
+  "koncepty": {
+    "name": "Úvodné koncepty",
+    "views": {
+      "koncept-1": [
+        "Od stola",
+        "png",
+        "concepts/exec-298c28b9-4860-4b4d-8e62-3032a83f015f.png"
+      ],
+      "koncept-2": [
+        "Pozdĺž linky",
+        "png",
+        "concepts/exec-ccb8b188-2f53-44ac-a182-002dc2ec0725.png"
+      ],
+      "koncept-3": [
+        "Od jedálne",
+        "png",
+        "concepts/exec-fd73cedc-cde6-4485-bdb8-669a1bdd2855.png"
+      ]
+    }
+  },
+  "podorysy": {
+    "name": "Pracovné výkresy",
+    "views": {
+      "check": [
+        "Priechod",
+        "png",
+        "plans/check.png"
+      ],
+      "fp": [
+        "Lavica I",
+        "jpg",
+        "plans/fp.jpg"
+      ],
+      "pf": [
+        "Lavica II",
+        "jpg",
+        "plans/pf.jpg"
+      ],
+      "prev": [
+        "Odstupy",
+        "png",
+        "plans/prev.png"
+      ],
+      "test": [
+        "Štúdia",
+        "jpg",
+        "plans/test.jpg"
+      ],
+      "tail": [
+        "Detail",
+        "jpg",
+        "plans/tail.jpg"
+      ]
+    }
+  },
+  "dub-test": {
+    "name": "Dub a svetlo",
+    "views": {
+      "oak-dining-bm": [
+        "Oak dining bm",
+        "jpg",
+        "history/Oak-dining-bm.jpg"
+      ],
+      "oak-dining-bm-16": [
+        "Oak dining bm",
+        "png",
+        "history/Oak-dining-bm.png"
+      ],
+      "oak-dining-clean": [
+        "Oak dining clean",
+        "png",
+        "history/Oak-dining-clean.png"
+      ],
+      "oak-dining-final-18": [
+        "Oak dining final",
+        "jpg",
+        "history/Oak-dining-final.jpg"
+      ],
+      "oak-dining-nl": [
+        "Oak dining nl",
+        "jpg",
+        "history/Oak-dining-nl.jpg"
+      ],
+      "oak-dining-nl-20": [
+        "Oak dining nl",
+        "png",
+        "history/Oak-dining-nl.png"
+      ],
+      "oak-dining-preview": [
+        "Oak dining preview",
+        "jpg",
+        "history/Oak-dining-preview.jpg"
+      ],
+      "oak-dining-render": [
+        "Oak dining render",
+        "png",
+        "history/Oak-dining-render.png"
+      ],
+      "oak-dining-v": [
+        "Oak dining v",
+        "jpg",
+        "history/Oak-dining-v.jpg"
+      ],
+      "oak-dining-view": [
+        "Oak dining view",
+        "png",
+        "history/Oak-dining-view.png"
+      ],
+      "oak-dining": [
+        "Oak dining",
+        "png",
+        "history/Oak-dining.png"
+      ],
+      "oak-kitchen-bm": [
+        "Oak kitchen bm",
+        "jpg",
+        "history/Oak-kitchen-bm.jpg"
+      ],
+      "oak-kitchen-bm-28": [
+        "Oak kitchen bm",
+        "png",
+        "history/Oak-kitchen-bm.png"
+      ],
+      "oak-kitchen-clean": [
+        "Oak kitchen clean",
+        "png",
+        "history/Oak-kitchen-clean.png"
+      ],
+      "oak-kitchen-final-30": [
+        "Oak kitchen final",
+        "jpg",
+        "history/Oak-kitchen-final.jpg"
+      ],
+      "oak-kitchen-nl": [
+        "Oak kitchen nl",
+        "jpg",
+        "history/Oak-kitchen-nl.jpg"
+      ],
+      "oak-kitchen-nl-32": [
+        "Oak kitchen nl",
+        "png",
+        "history/Oak-kitchen-nl.png"
+      ],
+      "oak-kitchen-oak": [
+        "Oak kitchen oak",
+        "png",
+        "history/Oak-kitchen-oak.png"
+      ],
+      "oak-kitchen-preview": [
+        "Oak kitchen preview",
+        "jpg",
+        "history/Oak-kitchen-preview.jpg"
+      ],
+      "oak-kitchen-render": [
+        "Oak kitchen render",
+        "png",
+        "history/Oak-kitchen-render.png"
+      ],
+      "oak-kitchen-v": [
+        "Oak kitchen v",
+        "jpg",
+        "history/Oak-kitchen-v.jpg"
+      ],
+      "oak-kitchen-view": [
+        "Oak kitchen view",
+        "png",
+        "history/Oak-kitchen-view.png"
+      ],
+      "oak-kitchen": [
+        "Oak kitchen",
+        "png",
+        "history/Oak-kitchen.png"
+      ]
+    },
+    "archive": true
+  },
+  "kamera-test": {
+    "name": "Výhľady",
+    "views": {
+      "terrace-angle-nl": [
+        "Terrace angle nl",
+        "png",
+        "history/Terrace-angle-nl.png"
+      ],
+      "terrace-angle-render": [
+        "Terrace angle render",
+        "png",
+        "history/Terrace-angle-render.png"
+      ],
+      "terrace-angle": [
+        "Terrace angle",
+        "png",
+        "history/Terrace-angle.png"
+      ],
+      "threshold": [
+        "Threshold",
+        "png",
+        "history/Threshold.png"
+      ],
+      "view-entry-nl": [
+        "View Entry nl",
+        "png",
+        "history/View-Entry-nl.png"
+      ],
+      "view-entry-render": [
+        "View Entry render",
+        "png",
+        "history/View-Entry-render.png"
+      ],
+      "view-entry": [
+        "View Entry",
+        "png",
+        "history/View-Entry.png"
+      ],
+      "view-hob-nl": [
+        "View Hob nl",
+        "png",
+        "history/View-Hob-nl.png"
+      ],
+      "view-hob-render": [
+        "View Hob render",
+        "png",
+        "history/View-Hob-render.png"
+      ],
+      "view-hob": [
+        "View Hob",
+        "png",
+        "history/View-Hob.png"
+      ],
+      "view-peninsula-nl": [
+        "View Peninsula nl",
+        "png",
+        "history/View-Peninsula-nl.png"
+      ],
+      "view-peninsula-render": [
+        "View Peninsula render",
+        "png",
+        "history/View-Peninsula-render.png"
+      ],
+      "view-peninsula": [
+        "View Peninsula",
+        "png",
+        "history/View-Peninsula.png"
+      ],
+      "view-sink-nl": [
+        "View Sink nl",
+        "png",
+        "history/View-Sink-nl.png"
+      ],
+      "view-sink-render": [
+        "View Sink render",
+        "png",
+        "history/View-Sink-render.png"
+      ],
+      "view-sink": [
+        "View Sink",
+        "png",
+        "history/View-Sink.png"
+      ],
+      "rev-counter": [
+        "rev Counter",
+        "png",
+        "history/rev-Counter.png"
+      ],
+      "rev-entry": [
+        "rev Entry",
+        "png",
+        "history/rev-Entry.png"
+      ],
+      "rev-hob": [
+        "rev Hob",
+        "png",
+        "history/rev-Hob.png"
+      ],
+      "rev-peninsula": [
+        "rev Peninsula",
+        "png",
+        "history/rev-Peninsula.png"
+      ],
+      "rev-sink": [
+        "rev Sink",
+        "png",
+        "history/rev-Sink.png"
+      ]
+    },
+    "archive": true
+  },
+  "proces": {
+    "name": "Ďalšie skúšky",
+    "views": {
+      "bench-2": [
+        "Bench",
+        "png",
+        "history/Bench.png"
+      ],
+      "dining-5": [
+        "Dining",
+        "png",
+        "history/Dining.png"
+      ],
+      "from-kitchen": [
+        "From kitchen",
+        "jpg",
+        "history/From-kitchen.jpg"
+      ],
+      "from-kitchen-8": [
+        "From kitchen",
+        "png",
+        "history/From-kitchen.png"
+      ],
+      "full-l": [
+        "Full L",
+        "jpg",
+        "history/Full-L.jpg"
+      ],
+      "full-l-11": [
+        "Full L",
+        "png",
+        "history/Full-L.png"
+      ],
+      "side-41": [
+        "Side",
+        "png",
+        "history/Side.png"
+      ],
+      "six-chairs": [
+        "Six chairs",
+        "jpg",
+        "history/Six-chairs.jpg"
+      ],
+      "six-chairs-44": [
+        "Six chairs",
+        "png",
+        "history/Six-chairs.png"
+      ],
+      "terrace-l": [
+        "Terrace L",
+        "jpg",
+        "history/Terrace-L.jpg"
+      ],
+      "terrace-l-47": [
+        "Terrace L",
+        "png",
+        "history/Terrace-L.png"
+      ],
+      "living-101": [
+        "Living",
+        "png",
+        "history/Living.png"
+      ],
+      "living-room-wide-nl": [
+        "Living room wide nl",
+        "png",
+        "history/Living-room-wide-nl.png"
+      ],
+      "living-room-wide-render": [
+        "Living room wide render",
+        "png",
+        "history/Living-room-wide-render.png"
+      ],
+      "living-room-wide": [
+        "Living room wide",
+        "png",
+        "history/Living-room-wide.png"
+      ],
+      "testa": [
+        "testA",
+        "png",
+        "history/testA.png"
+      ],
+      "testb": [
+        "testB",
+        "png",
+        "history/testB.png"
+      ],
+      "testc": [
+        "testC",
+        "png",
+        "history/testC.png"
+      ],
+      "testd": [
+        "testD",
+        "png",
+        "history/testD.png"
+      ],
+      "teste": [
+        "testE",
+        "png",
+        "history/testE.png"
+      ],
+      "testf": [
+        "testF",
+        "png",
+        "history/testF.png"
+      ]
+    },
+    "archive": true
+  }
+}

@@ -1,6 +1,6 @@
 # Kuchyňa a obývačka
 
-[Galéria](https://luke-1988.github.io/achatova/kuchyna-obyvacka/) · [Od drezu](https://luke-1988.github.io/achatova/kuchyna-obyvacka/?variant=K6-70&view=drez) · [Od sporáka](https://luke-1988.github.io/achatova/kuchyna-obyvacka/?variant=K6-70&view=sporak)
+[Kuchyňa a jedáleň](https://luke-1988.github.io/achatova/kuchyna/) · [Obývačka](https://luke-1988.github.io/achatova/obyvacka/) · [Od drezu](https://luke-1988.github.io/achatova/obyvacka/?variant=K6-70&view=drez) · [Od sporáka](https://luke-1988.github.io/achatova/obyvacka/?variant=K6-70&view=sporak)
 
 ## Čo otvoriť
 
@@ -13,7 +13,7 @@
 | [history](history/) | Pracovné rendery a porovnania vrátane starších verzií 4K záberov |
 | [concepts](concepts/) | Ilustračné návrhy interiéru z úvodnej fázy |
 | [archive](archive/) | Šablóny historických exportov so súčtami SHA-256 |
-| [Finálne zábery](../../kuchyna-obyvacka/renders/) | Jediná aktívna sada súborov pre web. Variant a kamera sú v názve. |
+| [Finálne zábery](../../obyvacka/renders/) | Jediná aktívna sada súborov pre web. Variant a kamera sú v názve. |
 
 Scénu pre K3 so 70″ TV otvor v [K370.blend](models/K370.blend). Rovnaké pravidlo platí pre A, B, I1, I1N, K3 a K6 a prípony 70 a 80. Staršie štúdie kuchyne a jedálne používajú pôvodné názvy. L-bench a Full-L označujú sedenie pri jedálenskom stole. Nie sú to dispozície obývačky L3 a L6.
 
@@ -70,3 +70,5 @@ Skript unified.py používa pri sérii L aj lounge.py a grafiku concepts/print.j
 A1 používa pôvodné modely A70 a A80. Pre A2 spusti z priečinka zdrojov miestnosti `blender -b --python-exit-code 1 -P scripts/a2.py`. Výstupom sú scény A270 a A280 v models/rebuilt. Pri výške skrinky 55 cm a strope vo výške 265 cm sú lamely vysoké 210 cm. Panel má 45 lamiel, rozmer 28 × 60 mm, medzera 16 mm a celková šírka 1964 mm. Ide o návrhové rozmery.
 
 Pre A1 a A2 je pri vzdialenosti očí 2,50 m predvolená TV 65″ (16 : 9, šírka aktívnej plochy približne 144 cm, vodorovný uhol 32°). Modely A65 a A265 generuje scripts/a65.py po spustení scripts/a2.py. Pôvodné veľkosti 70″ a 80″ zostávajú v ponuke.
+
+Obe galérie čerpajú zo spoločného priestoru. Mapovanie kuchynských záberov na pracovné súbory je v [kitchen.json](kitchen.json).
