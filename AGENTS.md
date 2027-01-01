@@ -19,7 +19,7 @@ Cesty sú relatívne ku koreňu webu /achatova/. Pri odovzdaní má rozcestník 
 
 - detska/ – Detská izba, 6 variantov a 12 pohľadov.
 - technicka/ – Technická miestnosť, 3 varianty a 9 pohľadov.
-- kuchyna-obyvacka/ – Kuchyňa a obývačka, 365 záberov. Priebežná dávka. Zobraz iba hotové zábery podľa ready. Cieľ je 30 podvariantov, 8 hlavných pohľadov, deň aj večer. A1 používa A-65, A-70, A-80 a A2 používa A2-65, A2-70, A2-80. Pôvodné odkazy a archív ponechaj.
+- kuchyna-obyvacka/ – Kuchyňa a obývačka, 381 záberov. Priebežná dávka. Zobraz iba hotové zábery podľa ready. Cieľ je 30 podvariantov, 8 hlavných pohľadov, deň aj večer. A1 používa A-65, A-70, A-80 a A2 používa A2-65, A2-70, A2-80. Pôvodné odkazy a archív ponechaj.
 
 V koreni sú index.html, style.css, gallery.js, .nojekyll a AGENTS.md. Každá publikovaná galéria má vlastný index.html, originálne rendery v renders/ a menšie náhľady v preview/. Rovnakú štruktúru použi aj pre nové miestnosti.
 
@@ -95,3 +95,7 @@ Ak nemáš prístup k lokálnym súborom, modelom alebo GitHubu, povedz mi, čo 
 - Vlastník schválil verejné uloženie skriptov, pôdorysov detskej izby, pracovných verzií a archívov z tejto session do [sources/detska/](sources/detska/README.md). Súhlas sa nevzťahuje na fotografie rodiny, osobné údaje ani dokumentáciu celého domu.
 - Pri každej úprave udržuj v tom istom commite aktuálne zdroje, rozmery, kamery, varianty, postup obnovy, schválené rendery a náhľady. Aktualizuj README.md. Zachovaj relatívne cesty a pôvodný inventár migracia.tsv. Nové súbory pred zverejnením skontroluj.
 - Aktuálny 2B je v rev2B/. Pôvodný 2B v ten/ ponechaj pre porovnanie. Over oba pohľady, otváranie skriniek smerom ku vstupu, polohu rebríkov pred bočnicami skriniek a stoly pri modrej stene. Zachovaj odkazy variant=2B a view=dvere alebo view=okno.
+
+## Obsah GitHub Pages
+
+V _config.yml zachovaj vylúčenie sources z webu. Nepridávaj súbor .nojekyll, vypol by spracovanie tohto zoznamu. Modely a archívy ostávajú na GitHube. Pre Cloudflare používaj public-files.txt.

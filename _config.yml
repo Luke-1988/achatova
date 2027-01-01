@@ -1,0 +1,7 @@
+# GitHub Pages serves the gallery only. Source assets stay in Git.
+exclude:
+  - sources
+  - AGENTS.md
+  - build.mjs
+  - public-files.txt
+  - dist
