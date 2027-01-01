@@ -26,6 +26,7 @@ def camera(name,x,y,z,u,ty,l,shift=-.06):
  q.location=x,y,z;q.rotation_euler=Vector((u-x,ty-y,0)).to_track_quat('-Z','Y').to_euler();cam.lens=l;cam.shift_y=shift;cam.sensor_width=36
  return q
 cams={k:s.objects.get('Cam-'+val) for k,val in cameras.items()}
+if v.startswith('D'):cams['celok'].location.x=-1.29 # clear deepest fireplace enclosure
 for name,x,y,a in [('drez',1.275,-.97,135),('sporak',2.47,-1.61,141)]:
  r=math.radians(a)
  cams[name]=camera(name,x,y,1.57,x+math.cos(r),y-math.sin(r),18,-.075)
