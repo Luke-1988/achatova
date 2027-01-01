@@ -94,3 +94,4 @@ Ak nemáš prístup k lokálnym súborom, modelom alebo GitHubu, povedz mi, čo 
 
 - Vlastník schválil verejné uloženie skriptov, pôdorysov detskej izby, pracovných verzií a archívov z tejto session do [sources/detska/](sources/detska/README.md). Súhlas sa nevzťahuje na fotografie rodiny, osobné údaje ani dokumentáciu celého domu.
 - Pri každej úprave udržuj v tom istom commite aktuálne zdroje, rozmery, kamery, varianty, postup obnovy, schválené rendery a náhľady. Aktualizuj README.md. Zachovaj relatívne cesty a pôvodný inventár migracia.tsv. Nové súbory pred zverejnením skontroluj.
+- Aktuálny 2B je v rev2B/. Pôvodný 2B v ten/ ponechaj pre porovnanie. Over oba pohľady, otváranie skriniek smerom ku vstupu, polohu rebríkov pred bočnicami skriniek a stoly pri modrej stene. Zachovaj odkazy variant=2B a view=dvere alebo view=okno.
