@@ -19,7 +19,7 @@ Cesty sú relatívne ku koreňu webu /achatova/. Pri odovzdaní má rozcestník 
 
 - detska/ – Detská izba, 6 variantov a 12 pohľadov.
 - technicka/ – Technická miestnosť, 3 varianty a 9 pohľadov.
-- kuchyna-obyvacka/ – Kuchyňa & obývačka, 8 variantov a 8 záberov zo sedačky (sofa). Identifikátory kombinujú D4-S, D4-R, D7-S alebo D7-R s príponou -K6 alebo -K3.
+- kuchyna-obyvacka/ – Kuchyňa & obývačka, 20 variantov a 162 záberov. Skupina Krby má 8 záberov zo sedačky (3840 × 2400), archív obsahuje 154 pôvodných pohľadov (1152 × 720).
 
 V koreni sú index.html, style.css, gallery.js, .nojekyll a AGENTS.md. Každá publikovaná galéria má vlastný index.html, originálne rendery v renders/ a menšie náhľady v preview/. Rovnakú štruktúru použi aj pre nové miestnosti.
 
@@ -39,6 +39,11 @@ Zachovaj parametre variant a view aj funkciu Zdieľať. Existujúce odkazy musia
 
 - /achatova/detska/?variant=1C&view=okno
 - /achatova/technicka/?variant=D&view=stred
+
+Najprv vyber dispozíciu podľa prvého písmena (A, B, D, I, K), potom podvariant. Zobraz iba dispozície s dostupnými rendermi. Priamy odkaz určuje obidve úrovne z parametra variant. Pre krby používaj D4-S, D4-R, D7-S alebo D7-R s príponou -K6 alebo -K3 a pohľad sofa. Pre archív používaj K3, K6, A, B, I1 alebo I1N s príponou -70 alebo -80. Pohľady sú v gallery.js v poli angles. Pri K6 je pevná kamera zhodná s pohľadom zo sedačky, preto je v archíve 12 samostatných záberov na variant K6 a 13 pri ostatných. Pri prechode medzi skupinami sa používa spoločný pohľad sofa. Zachovaj odkazy aj pre staršie varianty.
+
+- /achatova/kuchyna-obyvacka/?variant=K3-70&view=kuchyna
+- /achatova/kuchyna-obyvacka/?variant=K6-80&view=celok
 
 Aktuálny príklad je /achatova/kuchyna-obyvacka/?variant=D4-S-K6&view=sofa. Pre ďalšie kombinácie používaj tento plánovaný formát.
 

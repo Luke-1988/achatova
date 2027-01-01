@@ -1,13 +1,27 @@
+const fire = ['D4-S-K6','D4-S-K3','D4-R-K6','D4-R-K3','D7-S-K6','D7-S-K3','D7-R-K6','D7-R-K3']
+const archive = ['K3-70','K3-80','K6-70','K6-80','A-70','A-80','B-70','B-80','I1-70','I1-80','I1N-70','I1N-80']
+const layouts = {}
+for (const v of [...fire,...archive]) (layouts[v[0]] ??= []).push(v)
+const families = Object.keys(layouts).sort()
+const angles = ['sofa','kuchyna','vstup','celok','jedalen','salon','chodba','hala','stol','roh','navrat','terasa','pevna']
+function available(v) {
+  if (fire.includes(v)) return ['sofa']
+  // In K6 the fixed and seated cameras coincide.
+  return v.startsWith('K6-') ? angles.slice(0,-1) : angles
+}
 const rooms = {
   detska: {name:'Detská izba', variants:['1','1B','1C','2A','2B','3'], views:['dvere','okno'], ext:'png'},
   technicka: {name:'Technická miestnosť', variants:['A','C','D'], views:['dvere','stred','bojler'], ext:'jpg'},
   'kuchyna-obyvacka': {
     name:'Kuchyňa & obývačka',
-    variants:['D4-S-K6','D4-S-K3','D4-R-K6','D4-R-K3','D7-S-K6','D7-S-K3','D7-R-K6','D7-R-K3'],
-    views:['sofa'], ext:'jpg'
+    variants:[...fire,...archive], views:angles, available, ext:'jpg'
   }
 }
-const labels = {sofa:'Zo sedačky',dvere:'Od dverí',okno:'Od okna',stred:'Zo stredu',bojler:'K bojleru'}
+const labels = {
+  kuchyna:'Z kuchyne', vstup:'Od vstupu', celok:'Celkový pohľad', jedalen:'K jedálni',
+  salon:'Cez obývačku', chodba:'Z chodby', hala:'Z haly', stol:'Od stola',
+  roh:'Z jedálenského kúta', navrat:'K chodbe', terasa:'Od terasy', pevna:'Pevná kamera K6',
+  sofa:'Zo sedačky',dvere:'Od dverí',okno:'Od okna',stred:'Zo stredu',bojler:'K bojleru'}
 const paths = {
   arrow:'M5 12h14m-7-7 7 7-7 7', back:'M19 12H5m7-7-7 7 7 7',
   grid:'M3 3h7v7H3z M14 3h7v7h-7z M3 14h7v7H3z M14 14h7v7h-7z',
@@ -25,7 +39,7 @@ const room = rooms[id]
 const pill = (key,label) => `<button aria-label="${label}" title="${label}">${icon(key)}</button>`
 if (!room) {
   const galleries = Object.values(rooms)
-  const count = r => r.variants.length * r.views.length
+  const count = r => r.variants.reduce((n,v)=>n+(r.available ? r.available(v) : r.views).length,0)
   const total = galleries.reduce((sum,r)=>sum+count(r),0)
   nav.innerHTML = `<span class="dot"></span>${galleries.length} galérie &nbsp; / &nbsp; ${total} pohľadov`
   main.innerHTML = `<div class="heading"><div><small>Galéria interiéru</small><h1>Miestnosti</h1></div>
@@ -42,34 +56,74 @@ if (!room) {
   buttons.forEach((b,i)=>b.onclick=()=>layout(i))
   layout(0)
 } else {
-  const {name,variants,views,ext} = room
+  const {name,variants,ext} = room
+  const living = Boolean(room.available)
+  let views=room.views
   nav.innerHTML = `<a href="../">${icon('back')} Miestnosti</a>`
   main.innerHTML = `<div class="heading"><h1>${name}</h1><button id="share">${icon('share')}<span>Zdieľať</span></button></div>
     <div class="viewer"><button class="photo" aria-label="Zväčšiť pohľad"><img><mark>${icon('expand')}</mark></button>
     <aside><small>Variant</small><div class="choices"></div><small>Pohľad</small><div class="views"></div></aside></div>`
   dialog.innerHTML = `<img><div>${pill('back','Predchádzajúci variant')}<span></span>${pill('arrow','Ďalší variant')}${pill('close','Zavrieť')}</div>`
   const choices = main.querySelector('.choices'), cameras = main.querySelector('.views')
-  if (id==='kuchyna-obyvacka') {
-    choices.classList.add('living')
+  if (living) {
+    main.classList.add('open-room')
+    choices.closest('aside').querySelector('small').textContent='Dispozícia'
+    choices.insertAdjacentHTML('beforebegin','<div class="groups" role="group" aria-label="Dispozícia"></div><small>Podvariant</small>')
+    choices.setAttribute('role','group')
+    choices.setAttribute('aria-label','Podvariant')
     choices.insertAdjacentHTML('afterend','<p id="details" aria-live="polite"></p>')
+    main.querySelector('.photo').insertAdjacentHTML('afterend','<a class="original" target="_blank" rel="noopener"></a>')
+    dialog.insertAdjacentHTML('afterbegin','<button class="zoom" aria-label="Skutočná veľkosť">1∶1</button>')
+    dialog.querySelector('.zoom').onclick=()=>{
+      const active=dialog.classList.toggle('actual')
+      dialog.querySelector('.zoom').textContent=active?'Prispôsobiť':'1∶1'
+      if(active){
+        dialog.scrollLeft=(dialog.scrollWidth-dialog.clientWidth)/2
+        dialog.scrollTop=(dialog.scrollHeight-dialog.clientHeight)/2
+      }
+    }
+    dialog.onclose=()=>{dialog.classList.remove('actual');dialog.querySelector('.zoom').textContent='1∶1'}
   }
   const share = document.querySelector('#share')
   let variant,view,timer
+  const lastVariant = {}
   function select(v,c) {
+    if(living && !available(v).includes(c)) c='sofa'
     history.pushState(null,'','?variant='+v+'&view='+c)
     render()
   }
-  function step(n) {select(variants[(variants.indexOf(variant)+n+variants.length)%variants.length],view)}
+  function step(n) {
+    const list=living ? layouts[variant[0]] : variants
+    select(list[(list.indexOf(variant)+n+list.length)%list.length],view)
+  }
   function render() {
     const params = new URLSearchParams(location.search)
     variant = variants.includes(params.get('variant')) ? params.get('variant') : variants[0]
+    if(living) views=available(variant)
     view = views.includes(params.get('view')) ? params.get('view') : views[0]
-    if (id==='kuchyna-obyvacka') {
+    const isFire=fire.includes(variant)
+    const group=living ? layouts[variant[0]] : variants
+    if(living){
+      const groups=main.querySelector('.groups')
+      lastVariant[variant[0]]=variant
+      groups.innerHTML=families.map(letter=>
+        `<button aria-pressed="${letter===variant[0]}" aria-label="Dispozícia ${letter}">${letter}</button>`
+      ).join('')
+      ;[...groups.children].forEach((button,i)=>{
+        const family=families[i]
+        button.onclick=()=>select(lastVariant[family]||layouts[family][0],view)
+      })
       const [side,model,sofa]=variant.split('-')
       const stove=model==='S'?'Stovax Riva2 40':'Rizzoli X 50 V'
       const position=side==='D4'?'vpravo pri komíne':'vľavo pri kuchyni'
       const seat=sofa==='K6'?'Dve leňošky':'Jedna leňoška'
-      document.querySelector('#details').textContent=seat+' · '+stove+' '+position
+      document.querySelector('#details').textContent=isFire
+        ? '4K · '+seat+' · '+stove+' '+position+' · TV 70″'+(variant.startsWith('D4-R')?' · Kolízia s dverami pri otvorení na 90°.':'')
+        : 'Archív · '+side+' · TV '+model+'″ · '+views.length+' pohľadov'
+      const link=main.querySelector('.original')
+      link.href='renders/'+variant+'-'+view+'.'+ext
+      link.textContent='Otvoriť originál ↗　'+(isFire?'3840 × 2400':'1152 × 720')
+      main.querySelector('aside small:last-of-type').textContent=isFire?'Pohľad':'Pohľady'
     }
     const caption = variant+' · '+labels[view]
     document.title = name+' · '+caption+' | Achátová'
@@ -78,14 +132,14 @@ if (!room) {
       img.alt = name+' · '+caption
     }
     dialog.querySelector('span').textContent=caption
-    choices.innerHTML = variants.map(v=>`<button aria-pressed="${v===variant}">${v}</button>`).join('')
-    cameras.innerHTML = views.map(c=>`<button aria-pressed="${c===view}"><img alt="" src="preview/${variant}-${c}.jpg">${labels[c]}</button>`).join('')
-    ;[...choices.children].forEach((b,i)=>b.onclick=()=>select(variants[i],view))
+    choices.innerHTML = group.map(v=>`<button aria-pressed="${v===variant}">${v}</button>`).join('')
+    cameras.innerHTML = views.map(c=>`<button aria-pressed="${c===view}"><img alt="" loading="lazy" src="preview/${variant}-${c}.jpg">${labels[c]}</button>`).join('')
+    ;[...choices.children].forEach((b,i)=>b.onclick=()=>select(group[i],view))
     ;[...cameras.children].forEach((b,i)=>b.onclick=()=>select(variant,views[i]))
     share.querySelector('span').textContent='Zdieľať'
   }
   main.querySelector('.photo').onclick=()=>dialog.showModal()
-  const [prev,next,closeBtn]=dialog.querySelectorAll('button')
+  const [prev,next,closeBtn]=dialog.querySelectorAll('div button')
   prev.onclick=()=>step(-1)
   next.onclick=()=>step(1)
   closeBtn.onclick=()=>dialog.close()
