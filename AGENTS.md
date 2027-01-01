@@ -66,3 +66,9 @@ Na commit, push a publikovanie dohodnutých finálnych renderov a súvisiacich a
 Repozitár aj web sú verejné. Bez môjho výslovného súhlasu nezverejňuj originálne fotografie domu alebo rodiny, osobné údaje, stavebnú dokumentáciu, kompletné pôdorysy, zdrojové modely Blenderu ani citlivé dokumenty.
 
 Ak nemáš prístup k lokálnym súborom, modelom alebo GitHubu, povedz mi, čo konkrétne chýba a čo zostáva nedokončené. Publikovanie potvrď až po overení.
+
+## Zdroje technickej miestnosti
+
+- Vlastník výslovne povolil verejné uloženie modelov A, C a D a pracovných materiálov technickej miestnosti z tejto konverzácie do [zdroje/technicka/](zdroje/technicka/README.md). Táto výnimka sa týka iba týchto materiálov a ich aktualizácií. Ostatné pravidlá súkromia zostávajú v platnosti.
+- Pri zmene technickej miestnosti aktualizuj dotknuté zdroje, dokumentáciu, porovnania a rendery spolu s galériou. Postup a mapovanie záberov sú v README.md v priečinku zdrojov. Udržuj zhodu finálnych JPG v zdrojoch a galérii. Pri aktualizácii skontroluj aj náhľady a zachovaj pôvodné priame odkazy.
+- Nepublikuj automaticky celý pracovný priečinok, logy, spustiteľné binárky ani záložné súbory Blenderu.

@@ -1,0 +1,5 @@
+*.ppm binary
+*.geo binary
+*.blend binary
+*.sh text eol=lf
+compile text eol=lf

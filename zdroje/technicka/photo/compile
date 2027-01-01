@@ -1,0 +1,1 @@
+g++ -O3 -march=native -ffast-math -fopenmp ray.cpp -l:libembree4.so.4 -o ray
