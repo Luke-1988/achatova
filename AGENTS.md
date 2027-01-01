@@ -89,3 +89,8 @@ Ak nemáš prístup k lokálnym súborom, modelom alebo GitHubu, povedz mi, čo 
 - Vlastník výslovne povolil verejné uloženie modelov A, C a D a pracovných materiálov technickej miestnosti z tejto konverzácie do [sources/technicka/](sources/technicka/README.md). Táto výnimka sa týka iba týchto materiálov a ich aktualizácií. Ostatné pravidlá súkromia zostávajú v platnosti.
 - Pri zmene technickej miestnosti aktualizuj dotknuté zdroje, dokumentáciu, porovnania a rendery spolu s galériou. Postup a mapovanie záberov sú v README.md v priečinku zdrojov. Udržuj zhodu finálnych JPG v zdrojoch a galérii. Pri aktualizácii skontroluj aj náhľady a zachovaj pôvodné priame odkazy.
 - Nepublikuj automaticky celý pracovný priečinok, logy, spustiteľné binárky ani záložné súbory Blenderu.
+
+## Zdroje detskej izby
+
+- Vlastník schválil verejné uloženie skriptov, pôdorysov detskej izby, pracovných verzií a archívov z tejto session do [sources/detska/](sources/detska/README.md). Súhlas sa nevzťahuje na fotografie rodiny, osobné údaje ani dokumentáciu celého domu.
+- Pri každej úprave udržuj v tom istom commite aktuálne zdroje, rozmery, kamery, varianty, postup obnovy, schválené rendery a náhľady. Aktualizuj README.md. Zachovaj relatívne cesty a pôvodný inventár migracia.tsv. Nové súbory pred zverejnením skontroluj.
