@@ -113,3 +113,7 @@ dialog.actual div{position:fixed;bottom:0;left:0;right:0;background:#19281fc9}
 .open-room .heading:has(#share) h1{font-size:26px}
 .open-room .choices{grid-template-columns:repeat(2,minmax(0,1fr))}
 }
+
+.lighting:not([hidden]){display:flex;gap:4px;padding:4px;background:#e8ebe2;border-radius:22px;margin-bottom:12px}
+.lighting button{flex:1;min-height:34px;border-radius:18px;font-size:14px}
+.open-room .groups{grid-template-columns:repeat(6,minmax(0,1fr))}

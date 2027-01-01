@@ -1,11 +1,18 @@
 const fire = ['D4-S-K6','D4-S-K3','D4-R-K6','D4-R-K3','D7-S-K6','D7-S-K3','D7-R-K6','D7-R-K3']
 const archive = ['K3-70','K3-80','K6-70','K6-80','A-70','A-80','B-70','B-80','I1-70','I1-80','I1N-70','I1N-80']
+const d7 = ['D7-A-K3','D7-A-K6']
+const windowLayouts = ['L3-A','L3-C','L6-A','L6-C']
+const lighting = ['den','vecer']
+const seriesL = windowLayouts.flatMap(id=>lighting.map(light=>id+'-'+light))
+const livingVariants = [...fire,...d7,...archive,...seriesL]
 const layouts = {}
-for (const v of [...fire,...archive]) (layouts[v[0]] ??= []).push(v)
+for (const v of livingVariants) (layouts[v[0]] ??= []).push(v)
 const families = Object.keys(layouts).sort()
 const angles = ['sofa','kuchyna','vstup','celok','jedalen','salon','chodba','hala','stol','roh','navrat','terasa','pevna']
 function available(v) {
   if (fire.includes(v)) return ['sofa']
+  if (d7.includes(v)) return ['sofa','vstup','kuchyna','hlbka']
+  if (seriesL.includes(v)) return ['sofa','vstup','kuchyna','okno','krb','terasa']
   // In K6 the fixed and seated cameras coincide.
   return v.startsWith('K6-') ? angles.slice(0,-1) : angles
 }
@@ -14,11 +21,11 @@ const rooms = {
   technicka: {name:'Technická miestnosť', variants:['A','C','D'], views:['dvere','stred','bojler'], ext:'jpg'},
   'kuchyna-obyvacka': {
     name:'Kuchyňa & obývačka',
-    variants:[...fire,...archive], views:angles, available, ext:'jpg'
+    variants:livingVariants, views:angles, available, ext:'jpg'
   }
 }
 const labels = {
-  kuchyna:'Z kuchyne', vstup:'Od vstupu', celok:'Celkový pohľad', jedalen:'K jedálni',
+  krb:'Pri krbe', hlbka:'Z hĺbky kuchyne', kuchyna:'Z kuchyne', vstup:'Od vstupu', celok:'Celkový pohľad', jedalen:'K jedálni',
   salon:'Cez obývačku', chodba:'Z chodby', hala:'Z haly', stol:'Od stola',
   roh:'Z jedálenského kúta', navrat:'K chodbe', terasa:'Od terasy', pevna:'Pevná kamera K6',
   sofa:'Zo sedačky',dvere:'Od dverí',okno:'Od okna',stred:'Zo stredu',bojler:'K bojleru'}
@@ -71,7 +78,7 @@ if (!room) {
     choices.insertAdjacentHTML('beforebegin','<div class="groups" role="group" aria-label="Dispozícia"></div><small>Podvariant</small>')
     choices.setAttribute('role','group')
     choices.setAttribute('aria-label','Podvariant')
-    choices.insertAdjacentHTML('afterend','<p id="details" aria-live="polite"></p>')
+    choices.insertAdjacentHTML('afterend','<div class="lighting" role="group" aria-label="Osvetlenie" hidden></div><p id="details" aria-live="polite"></p>')
     main.querySelector('.photo').insertAdjacentHTML('afterend','<a class="original" target="_blank" rel="noopener"></a>')
     dialog.insertAdjacentHTML('afterbegin','<button class="zoom" aria-label="Skutočná veľkosť">1∶1</button>')
     dialog.querySelector('.zoom').onclick=()=>{
@@ -98,11 +105,15 @@ if (!room) {
   }
   function render() {
     const params = new URLSearchParams(location.search)
-    variant = variants.includes(params.get('variant')) ? params.get('variant') : variants[0]
+    const requested=params.get('variant')
+    variant = variants.includes(requested) ? requested : living && windowLayouts.includes(requested) ? requested+'-den' : variants[0]
     if(living) views=available(variant)
     view = views.includes(params.get('view')) ? params.get('view') : views[0]
     const isFire=fire.includes(variant)
-    const group=living ? layouts[variant[0]] : variants
+    const isL=seriesL.includes(variant)
+    const light=variant.split('-').at(-1)
+    const group=isL ? windowLayouts.map(id=>id+'-'+light) : living ? layouts[variant[0]] : variants
+    const viewLabel=c=>isL && c==='terasa' ? 'Z terasy' : labels[c]
     if(living){
       const groups=main.querySelector('.groups')
       lastVariant[variant[0]]=variant
@@ -113,27 +124,37 @@ if (!room) {
         const family=families[i]
         button.onclick=()=>select(lastVariant[family]||layouts[family][0],view)
       })
+      const switcher=main.querySelector('.lighting')
+      switcher.hidden=!isL
+      switcher.innerHTML=isL ? lighting.map(mode=>
+        `<button aria-pressed="${mode===light}">${mode==='den'?'Deň':'Večer'}</button>`
+      ).join('') : ''
+      ;[...switcher.children].forEach((button,i)=>{
+        button.onclick=()=>select(variant.slice(0,4)+'-'+lighting[i],view)
+      })
       const [side,model,sofa]=variant.split('-')
       const stove=model==='S'?'Stovax Riva2 40':'Rizzoli X 50 V'
       const position=side==='D4'?'vpravo pri komíne':'vľavo pri kuchyni'
       const seat=sofa==='K6'?'Dve leňošky':'Jedna leňoška'
       document.querySelector('#details').textContent=isFire
         ? '4K · '+seat+' · '+stove+' '+position+' · TV 70″'+(variant.startsWith('D4-R')?' · Kolízia s dverami pri otvorení na 90°.':'')
+        : isL ? (side==='L3'?'Jedna leňoška':'Dve leňošky')+' · '+(light==='den'?'Deň':'Večer')+' · 6 pohľadov'
+        : d7.includes(variant) ? seat+' · Stred TV '+(sofa==='K3'?'38,1':'50,6')+' cm vpravo · 4 pohľady'
         : 'Archív · '+side+' · TV '+model+'″ · '+views.length+' pohľadov'
       const link=main.querySelector('.original')
       link.href='renders/'+variant+'-'+view+'.'+ext
       link.textContent='Otvoriť originál ↗　'+(isFire?'3840 × 2400':'1152 × 720')
       main.querySelector('aside small:last-of-type').textContent=isFire?'Pohľad':'Pohľady'
     }
-    const caption = variant+' · '+labels[view]
+    const caption = (isL ? variant.slice(0,4)+(light==='den'?' · Deň':' · Večer') : variant)+' · '+viewLabel(view)
     document.title = name+' · '+caption+' | Achátová'
     for(const img of document.querySelectorAll('img:not(.views img)')){
       img.src = 'renders/'+variant+'-'+view+'.'+ext
       img.alt = name+' · '+caption
     }
     dialog.querySelector('span').textContent=caption
-    choices.innerHTML = group.map(v=>`<button aria-pressed="${v===variant}">${v}</button>`).join('')
-    cameras.innerHTML = views.map(c=>`<button aria-pressed="${c===view}"><img alt="" loading="lazy" src="preview/${variant}-${c}.jpg">${labels[c]}</button>`).join('')
+    choices.innerHTML = group.map(v=>`<button aria-pressed="${v===variant}">${isL?v.slice(0,4):v}</button>`).join('')
+    cameras.innerHTML = views.map(c=>`<button aria-pressed="${c===view}"><img alt="" loading="lazy" src="preview/${variant}-${c}.jpg">${viewLabel(c)}</button>`).join('')
     ;[...choices.children].forEach((b,i)=>b.onclick=()=>select(group[i],view))
     ;[...cameras.children].forEach((b,i)=>b.onclick=()=>select(variant,views[i]))
     share.querySelector('span').textContent='Zdieľať'
