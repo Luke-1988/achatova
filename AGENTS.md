@@ -19,9 +19,9 @@ Cesty sú relatívne ku koreňu webu /achatova/. Pri odovzdaní má rozcestník 
 
 - detska/ – Detská izba, 6 variantov a 12 pohľadov.
 - technicka/ – Technická miestnosť, 3 varianty a 9 pohľadov.
-- kuchyna-obyvacka/ – Kuchyňa a obývačka, 569 záberov. Priebežná dávka. Zobraz iba hotové zábery podľa ready. Cieľ je 30 podvariantov, 8 hlavných pohľadov, deň aj večer. A1 používa A-65, A-70, A-80 a A2 používa A2-65, A2-70, A2-80. Pôvodné odkazy a archív ponechaj.
+- kuchyna-obyvacka/ – Kuchyňa & obývačka, 30 podvariantov, každý s režimami Deň a Večer a 8 hlavnými pohľadmi. Spolu 480 hlavných záberov a 100 archívnych. Zachovaj poradie sofa, vstup, kuchyna, sporak, drez, celok, jedalen, terasa. Režim osvetlenia uchovaj pri zmene dispozície aj podvariantu. Pre A, B, D, I a K je deň bez prípony a večer má príponu -vecer. L má -den a -vecer. Archívne odkazy nesmú nahradiť hlavné pohľady.
 
-V koreni sú index.html, style.css, gallery.js, .nojekyll a AGENTS.md. Každá publikovaná galéria má vlastný index.html, originálne rendery v renders/ a menšie náhľady v preview/. Rovnakú štruktúru použi aj pre nové miestnosti.
+V koreni sú index.html, style.css, gallery.js, _config.yml a AGENTS.md. Každá publikovaná galéria má vlastný index.html, originálne rendery v renders/ a menšie náhľady v preview/. Rovnakú štruktúru použi aj pre nové miestnosti.
 
 ## Kuchyňa & obývačka
 
@@ -40,12 +40,12 @@ Zachovaj parametre variant a view aj funkciu Zdieľať. Existujúce odkazy musia
 - /achatova/detska/?variant=1C&view=okno
 - /achatova/technicka/?variant=D&view=stred
 
-Najprv vyber dispozíciu podľa prvého písmena (A, B, D, I, K, L), potom podvariant. Zobraz iba dispozície s dostupnými rendermi. Priamy odkaz určuje obidve úrovne z parametra variant. Pre krby používaj D4-S, D4-R, D7-S alebo D7-R s príponou -K6 alebo -K3 a pohľad sofa. Pre archív používaj K3, K6, A, B, I1 alebo I1N s príponou -70 alebo -80. Pohľady sú v gallery.js v poli angles. Pri K6 je pevná kamera zhodná s pohľadom zo sedačky, preto je v archíve 12 samostatných záberov na variant K6 a 13 pri ostatných. Pri zmene variantu zachovaj spoločný pohľad. Ak v novej skupine chýba, nastav sofa. Zachovaj odkazy aj pre staršie varianty.
+Najprv vyber dispozíciu podľa prvého písmena (A, B, D, I, K, L), potom podvariant. Zobraz iba dispozície s dostupnými rendermi. Priamy odkaz určuje obidve úrovne z parametra variant. Pre krby používaj D4-S, D4-R, D7-S alebo D7-R s príponou -K6 alebo -K3. Pre porovnanie použi osem spoločných pohľadov. Pre archív používaj K3, K6, A, B, I1 alebo I1N s príponou -70 alebo -80. Pohľady sú v gallery.js v poli angles. Pri K6 je pevná kamera zhodná s pohľadom zo sedačky, preto sú v doplnkovom archíve 6 záberov na variant K6 a 7 pri ostatných pôvodných variantoch. Pri zmene variantu zachovaj spoločný pohľad. Ak v novej skupine chýba, nastav sofa. Zachovaj odkazy aj pre staršie varianty.
 
 - /achatova/kuchyna-obyvacka/?variant=K3-70&view=kuchyna
 - /achatova/kuchyna-obyvacka/?variant=K6-80&view=celok
 
-V D7-A-K3 a D7-A-K6 sú dostupné sofa, vstup, kuchyna a hlbka. L3-A, L3-C, L6-A a L6-C majú samostatné osvetlenie s príponami -den a -vecer. Odkaz bez prípony otvorí deň. Pri zmene svetla zachovaj kameru. V sérii L sú dostupné sofa, vstup, kuchyna, okno, krb a terasa. Ďalšie pohľady pridávaj až po získaní zodpovedajúcich renderov.
+D7-A-K3 a D7-A-K6 majú navyše archívny pohľad hlbka. L3-A, L3-C, L6-A a L6-C majú v archíve okno a krb. Odkaz bez prípony otvorí deň. Pri zmene svetla zachovaj kameru. V skupine D má spoločná kamera celok súradnicu X = −1,29 m, aby zostala mimo obostavby D4-R.
 
 - /achatova/kuchyna-obyvacka/?variant=D4-S-K6&view=sofa
 - /achatova/kuchyna-obyvacka/?variant=D7-A-K6&view=hlbka
@@ -82,7 +82,7 @@ Ak nemáš prístup k lokálnym súborom, modelom alebo GitHubu, povedz mi, čo 
 
 - Vlastník povolil uložiť Blender modely, skripty, pôdorysy riešeného priestoru a pracovné verzie z tejto konverzácie do [sources/kuchyna-obyvacka/](sources/kuchyna-obyvacka/README.md). Súhlas nepokrýva pôvodné fotografie domu a rodiny ani kompletnú stavebnú dokumentáciu.
 - Pre všetky kombinácie zachovaj okrem uvedených pohľadov aj `sporak` a `drez`. Kamery smerujú z miesta človeka pri linke do obývačky. Predmetom porovnania je aj prekážka vo výhľade. Neodstraňuj vysoké skrine, neposúvaj kameru do uličky a nezväčšuj obraz výrezom. Výška očí 157 cm, vodorovný uhol 90°, presné súradnice v scripts/kitchen_views.py.
-- Nové zábery D a L sú rekonštrukcie. Šesť základných pohľadov série L generuje scripts/lounge.py zo scén models/rebuilt s rovnakými kamerami pre všetky varianty. Pôvodné obrázky, podvarianty, svetlo a URL uchovaj. Pred výmenou obrázka používaného archívnou šablónou uchovaj pôvodné bajty v histórii, aktualizuj cestu v šablóne a over kontrolný súčet.
+- Nové zábery D a L sú rekonštrukcie. Spoločné kamery definuje scripts/unified.py. Úpravy scény L generuje scripts/lounge.py zo scén models/rebuilt s rovnakými kamerami pre všetky varianty. Pôvodné obrázky, podvarianty, svetlo a URL uchovaj. Pred výmenou obrázka používaného archívnou šablónou uchovaj pôvodné bajty v histórii, aktualizuj cestu v šablóne a over kontrolný súčet.
 
 ## Zdroje technickej miestnosti
 
@@ -90,6 +90,11 @@ Ak nemáš prístup k lokálnym súborom, modelom alebo GitHubu, povedz mi, čo 
 - Pri zmene technickej miestnosti aktualizuj dotknuté zdroje, dokumentáciu, porovnania a rendery spolu s galériou. Postup a mapovanie záberov sú v README.md v priečinku zdrojov. Udržuj zhodu finálnych JPG v zdrojoch a galérii. Pri aktualizácii skontroluj aj náhľady a zachovaj pôvodné priame odkazy.
 - Nepublikuj automaticky celý pracovný priečinok, logy, spustiteľné binárky ani záložné súbory Blenderu.
 
+## Dispozícia A
+
+- A1 používa A-65, A-70 a A-80. A2 používa A2-65, A2-70 a A2-80. Prepínanie A1 a A2 musí zachovať uhlopriečku TV, pohľad aj osvetlenie. Modely A2 generuje scripts/a2.py z modelov A1. Dubové lamely vedú od skrinky po strop.
+
+Pre A1 a A2 je pri vzdialenosti očí 2,50 m predvolená TV 65″ (16 : 9, šírka aktívnej plochy približne 144 cm, vodorovný uhol 32°). Modely A65 a A265 generuje scripts/a65.py po spustení scripts/a2.py. Pôvodné veľkosti 70″ a 80″ zostávajú v ponuke.
 ## Zdroje detskej izby
 
 - Vlastník schválil verejné uloženie skriptov, pôdorysov detskej izby, pracovných verzií a archívov z tejto session do [sources/detska/](sources/detska/README.md). Súhlas sa nevzťahuje na fotografie rodiny, osobné údaje ani dokumentáciu celého domu.
