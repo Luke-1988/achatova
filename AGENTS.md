@@ -9,6 +9,9 @@ Pokračuj v návrhu miestnosti, ktorú riešime v tejto konverzácii. Zachovaj d
 - Lokálny priečinok vo Windows – %USERPROFILE%\Documents\ChatGPT\ACHATOVA 4
 - Predvolená vetva – master
 - GitHub Pages automaticky publikuje z koreňa vetvy master.
+- Cloudflare Pages je v príprave. Repozitár ostáva verejný až do ďalšieho výslovného pokynu. Pôvodný hosting ponechaj aktívny.
+- Pre Cloudflare Pages používaj vetvu master, príkaz `node build.mjs` a výstupný priečinok `dist`. Build spúšťaj v čistej pracovnej kópii bez predchádzajúceho výstupu. Náhľadové nasadenia iných vetiev vypni.
+- Pri úprave galérie aktualizuj `public-files.txt` iba o schválené verejné súbory. Over celý web z priečinka `dist`. Tento zoznam obmedzuje iba výstup pre Cloudflare. GitHub Pages naďalej publikuje z koreňa.
 
 ## Rozcestník a štruktúra
 
