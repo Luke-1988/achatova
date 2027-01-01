@@ -51,6 +51,11 @@
         "Odstupy",
         "png",
         "plans/Clearances.png"
+      ],
+      "podorys": [
+        "Pôdorys",
+        "png",
+        "plans/kitchen.py"
       ]
     }
   },
@@ -86,6 +91,11 @@
         "Alternatíva",
         "jpg",
         "plans/b2.jpg"
+      ],
+      "podorys": [
+        "Pôdorys",
+        "png",
+        "plans/kitchen.py"
       ]
     }
   },
@@ -121,6 +131,11 @@
         "Prehľad návrhov",
         "jpg",
         "plans/spreview.jpg"
+      ],
+      "podorys": [
+        "Pôdorys",
+        "png",
+        "plans/kitchen.py"
       ]
     }
   },
@@ -181,6 +196,11 @@
         "Rozmery II",
         "jpg",
         "plans/bp2.jpg"
+      ],
+      "podorys": [
+        "Pôdorys",
+        "png",
+        "plans/kitchen.py"
       ]
     }
   },
@@ -226,6 +246,11 @@
         "Od stola",
         "jpg",
         "history/Living.jpg"
+      ],
+      "podorys": [
+        "Pôdorys",
+        "png",
+        "plans/kitchen.py"
       ]
     }
   },
@@ -246,6 +271,11 @@
         "Od jedálne",
         "png",
         "concepts/exec-fd73cedc-cde6-4485-bdb8-669a1bdd2855.png"
+      ],
+      "podorys": [
+        "Pôdorys",
+        "png",
+        "plans/kitchen.py"
       ]
     }
   },
@@ -281,6 +311,11 @@
         "Detail",
         "jpg",
         "plans/tail.jpg"
+      ],
+      "podorys": [
+        "Pôdorys",
+        "png",
+        "plans/kitchen.py"
       ]
     }
   },
@@ -401,6 +436,11 @@
         "Oak kitchen",
         "png",
         "history/Oak-kitchen.png"
+      ],
+      "podorys": [
+        "Pôdorys",
+        "png",
+        "plans/kitchen.py"
       ]
     },
     "archive": true
@@ -512,6 +552,11 @@
         "rev Sink",
         "png",
         "history/rev-Sink.png"
+      ],
+      "podorys": [
+        "Pôdorys",
+        "png",
+        "plans/kitchen.py"
       ]
     },
     "archive": true
@@ -623,6 +668,11 @@
         "testF",
         "png",
         "history/testF.png"
+      ],
+      "podorys": [
+        "Pôdorys",
+        "png",
+        "plans/kitchen.py"
       ]
     },
     "archive": true

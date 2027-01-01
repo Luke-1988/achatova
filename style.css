@@ -136,3 +136,6 @@ dialog.actual div{position:fixed;bottom:0;left:0;right:0;background:#19281fc9}
 .cook .views img{object-fit:contain}
 @media(min-width:851px){.cook .photo{position:sticky;top:18px}.cook .original{position:sticky;top:calc(18px + min(42vw,550px));background:var(--bg)}}
 @media(max-width:850px){.cook .choices{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
+.open-room aside>.views button:has(img[src$="-podorys.jpg"]){grid-column:1/-1;display:flex;align-items:center;justify-content:center;gap:14px}
+.open-room aside>.views button img[src$="-podorys.jpg"]{width:38%;height:auto;margin:0}

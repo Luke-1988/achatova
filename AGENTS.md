@@ -107,3 +107,8 @@ Pre A1 a A2 je pri vzdialenosti očí 2,50 m predvolená TV 65″ (16 : 9, šír
 ## Obsah GitHub Pages
 
 V _config.yml zachovaj vylúčenie sources z webu. Nepridávaj súbor .nojekyll, vypol by spracovanie tohto zoznamu. Modely a archívy ostávajú na GitHube. Pre Cloudflare používaj public-files.txt.
+
+## Kótované pôdorysy
+
+V obyvacka/ je 580 záberov a 30 pôdorysov. Každý z 30 podvariantov má posledný hlavný pohľad podorys, zdieľaný medzi dňom a večerom. V kuchyna/ je 115 pôvodných obrázkov a 10 referenčných pôdorysov, po jednom na tému vrátane archívnych skupín. Nepridávaj vnútorné posúvanie náhľadov. Odkazy používajú view=podorys.
+V sources/kuchyna-obyvacka/plans spusti bash build.sh (Python, Inkscape a ImageMagick). Obývačka čerpá z bounds.json a návrhových súradníc, kuchyňa z dims.py, six.py a makeL.py. Po zmene modelu obnov bounds.json v čistom pracovnom adresári cez blender -b -P extract.py -- /absolútna/cesta/k/sources/kuchyna-obyvacka. Over aj ručne zadané kóty, zhodu kamier a geometriu krídla. Rozmery v mm sú návrhové, krídlo 850 mm je predpoklad. D4-R koliduje s modelovanou dráhou dverí.
