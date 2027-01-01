@@ -94,7 +94,7 @@ h3{font-size:22px}
 .groups button{padding:10px 0;border-radius:20px;border:1px solid var(--line);font-size:14px}
 .open-room .choices button{height:36px;font-size:14px}
 .open-room .original{justify-self:end;align-self:start;font-size:13px;text-decoration:underline;text-underline-offset:4px}
-.open-room .views{display:grid;grid-template-columns:1fr 1fr;max-height:300px;overflow:auto;align-content:start;margin-bottom:0}
+.open-room .views{display:grid;grid-template-columns:1fr 1fr;max-height:none;overflow:visible;align-content:start;margin-bottom:0}
 .open-room .views button{height:auto;flex-direction:column;gap:6px;font-size:13px}
 .open-room .views img{width:100%;height:auto;aspect-ratio:1.6}
 dialog .zoom{position:fixed;right:18px;top:15px;width:auto;min-width:45px;padding:0 12px;color:white;background:#25382ee0;z-index:3}
