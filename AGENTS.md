@@ -20,7 +20,7 @@ Cesty sú relatívne ku koreňu webu /achatova/. Pri odovzdaní má rozcestník 
 - detska/ – Detská izba, 6 variantov a 12 pohľadov.
 - technicka/ – Technická miestnosť, 3 varianty a 9 pohľadov.
 - kuchyna/ – Kuchyňa a jedáleň, 7 tém s 50 zábermi a výkresmi plus 65 archívnych verzií.
-- obyvacka/ – Obývačka, 30 podvariantov, každý s režimami Deň a Večer a 8 hlavnými pohľadmi. Spolu 480 hlavných záberov a 100 archívnych. Zachovaj poradie sofa, vstup, kuchyna, sporak, drez, celok, jedalen, terasa. Režim osvetlenia uchovaj pri zmene dispozície aj podvariantu. Pre A, B, D, I a K je deň bez prípony a večer má príponu -vecer. L má -den a -vecer. Archívne odkazy nesmú nahradiť hlavné pohľady.
+- obyvacka/ – Obývačka, 32 podvariantov, každý s režimami Deň a Večer a 8 hlavnými pohľadmi. Spolu 512 hlavných záberov a 108 archívnych. Zachovaj poradie sofa, vstup, kuchyna, sporak, drez, celok, jedalen, terasa. Režim osvetlenia uchovaj pri zmene dispozície aj podvariantu. Pre A, B, D, I a K je deň bez prípony a večer má príponu -vecer. L má -den a -vecer. Archívne odkazy nesmú nahradiť hlavné pohľady.
 
 V koreni sú index.html, style.css, gallery.js, _config.yml a AGENTS.md. Každá publikovaná galéria má vlastný index.html, originálne rendery v renders/ a menšie náhľady v preview/. Rovnakú štruktúru použi aj pre nové miestnosti.
 
@@ -48,7 +48,7 @@ Najprv vyber dispozíciu podľa prvého písmena (A, B, D, I, K, L), potom podva
 - /achatova/kuchyna-obyvacka/?variant=K3-70&view=kuchyna
 - /achatova/kuchyna-obyvacka/?variant=K6-80&view=celok
 
-D7-A-K3 a D7-A-K6 majú navyše archívny pohľad hlbka. L3-A, L3-C, L6-A a L6-C majú v archíve okno a krb. Odkaz bez prípony otvorí deň. Pri zmene svetla zachovaj kameru. V skupine D má spoločná kamera celok súradnicu X = −1,29 m, aby zostala mimo obostavby D4-R.
+D7-A-K3 a D7-A-K6 majú navyše archívny pohľad hlbka. L3-A, L3-C, L3-D, L6-A, L6-C a L6-D majú v archíve okno a krb. Odkaz bez prípony otvorí deň. Pri zmene svetla zachovaj kameru. V skupine D má spoločná kamera celok súradnicu X = −1,29 m, aby zostala mimo obostavby D4-R.
 
 - /achatova/kuchyna-obyvacka/?variant=D4-S-K6&view=sofa
 - /achatova/kuchyna-obyvacka/?variant=D7-A-K6&view=hlbka
@@ -110,5 +110,7 @@ V _config.yml zachovaj vylúčenie sources z webu. Nepridávaj súbor .nojekyll,
 
 ## Kótované pôdorysy
 
-V obyvacka/ je 580 záberov a 30 pôdorysov. Každý z 30 podvariantov má posledný hlavný pohľad podorys, zdieľaný medzi dňom a večerom. V kuchyna/ je 115 pôvodných obrázkov a 10 referenčných pôdorysov, po jednom na tému vrátane archívnych skupín. Nepridávaj vnútorné posúvanie náhľadov. Odkazy používajú view=podorys.
+V obyvacka/ je 620 záberov a 32 pôdorysov. Každý z 32 podvariantov má posledný hlavný pohľad podorys, zdieľaný medzi dňom a večerom. V kuchyna/ je 115 pôvodných obrázkov a 10 referenčných pôdorysov, po jednom na tému vrátane archívnych skupín. Nepridávaj vnútorné posúvanie náhľadov. Odkazy používajú view=podorys.
 V sources/kuchyna-obyvacka/plans spusti bash build.sh (Python, Inkscape a ImageMagick). Obývačka čerpá z bounds.json a návrhových súradníc, kuchyňa z dims.py, six.py a makeL.py. Po zmene modelu obnov bounds.json v čistom pracovnom adresári cez blender -b -P extract.py -- /absolútna/cesta/k/sources/kuchyna-obyvacka. Over aj ručne zadané kóty, zhodu kamier a geometriu krídla. Rozmery v mm sú návrhové, krídlo 850 mm je predpoklad. D4-R koliduje s modelovanou dráhou dverí.
+
+L3-D a L6-D generuje scripts/ld.py nad príslušnými modelmi L3-A a L6-A pre deň a večer. Zachovaj bielu knižnicu hĺbky 250 mm po celej bočnej stene, výrez nad opierkou od výšky 740 mm, dub len na murive vedľa okna a nízku skrinku. Postup je v sources/kuchyna-obyvacka/README.md.

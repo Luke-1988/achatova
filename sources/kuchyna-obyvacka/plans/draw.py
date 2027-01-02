@@ -24,7 +24,11 @@ def size(box):return f'{box[2]-box[0]} × {box[3]-box[1]}'
 def mark(x,y,s,c):
  svg.append(f'<circle cx="{x}" cy="{y}" r="88" fill="{c}" stroke="{paper}" stroke-width="9"/>')
  text(x,y+36,s,105,'white','middle',True)
+# D retains the sofa, table, screen and fireplace of A.
+for base in ('L3','L6'):
+ data[base+'-D-den']=data[base+'-A-den']
 for key,rows in data.items():
+ ld=key in ('L3-D-den','L6-D-den')
  isL=key.startswith('L');isD=key.startswith('D')
  code=key.split('-den')[0] if isL or isD else key[:-2]+'-'+key[-2:]
  title=code.replace('A-','A1-') if code.startswith('A-') else code
@@ -52,17 +56,28 @@ for key,rows in data.items():
   rect(0,200,30,4325,oak);rect(*bbox([r for r in rows if r[0]=='Return.003']),oak)
  if key[0]=='I':
   rect(0,0,250,625,oak);rect(0,2825,250,4325,oak)
- if isL:rect(70,3970,750,4310,oak)
+ if ld:
+  rect(250,4297,1840,4325,oak)
+  rect(0,1230,250,4298,'#fff',ink)
+  for yy in (1870,2465,3200,3795):rect(0,yy,250,yy+18,ink)
+  dim(0,2350,250,2350)
+  text(165,3460,'KNIŽNICA',98,ink,'middle',True,-90)
+ elif isL:rect(70,3970,750,4310,oak)
  sofa=[r for r in rows if r[0].startswith('Moss upholstery')]
  sx,sy,sX,sY=bbox(sofa)
  for r in sofa:
   if r[4]<300:rect(*bbox([r]),'#a8c9b9' if r[4]<200 else '#699387',ink,37)
+ if ld:
+  for xx in (5,250):line(xx,90,xx,1230,rust,10,'30 20')
+  for yy in (90,1230):line(5,yy,250,yy,rust,10,'30 20')
+  dim(250,3550,800 if key.startswith('L3') else 830,3550)
  table=bbox([r for r in rows if r[0]=='Oak coffee table'])
  a,b,c,d=table
  svg.append(f'<ellipse cx="{(a+c)/2}" cy="{(b+d)/2}" rx="{(c-a)/2}" ry="{(d-b)/2}" fill="{oak}" stroke="#926b47" stroke-width="10"/>')
  if isD or isL:
   tv=bbox([r for r in rows if r[0].startswith('Block') and r[1] in ('black','black.002') and max(r[5]-r[2],r[6]-r[3])>1400])
   cabinet=bbox([r for r in rows if r[0].startswith('Block') and r[4] in (150,152) and r[1] in ('Return.001','white.001')]) if isD else (tv[0]-119,3690,tv[0]+1681,4120)
+  if ld:cabinet=(tv[0]-119,3694,tv[0]+1681,4010)
   fireplace=bbox([r for r in rows if r[0].startswith('Block') and r[4]==0 and r[1]=='white.001' and 3900<r[2]<4400 and r[3]>1300])
   rect(*fireplace,'#bd7154',ink)
   mark((fireplace[0]+fireplace[2])/2,(fireplace[1]+fireplace[3])/2,4,rust)
@@ -102,15 +117,20 @@ for key,rows in data.items():
  entries+=[('Skrinka pod TV',size(cabinet)),('Oči – stred TV',str(distance)),('Chodba · otvor','1143'),('Priestor pri terase' if key.startswith('I') else 'Priechod v kóte',str(gap))]
  if key.startswith('A2'):entries.append(('Lamely · šírka','1964'))
  if key.startswith('B'):entries.append(('Sedačka – skrinka',str(cabinet[0]-sX)))
+ if ld:
+  entries += [('Knižnica · d × h','4208 × 250'),('Dub · š × h','1590 × 28')]
  for j,(label,val) in enumerate(entries):
-  py=790+340*j
+  py=790+(285 if ld else 340)*j
   line(5540,py-218,8550,py-218,'#ced8ce',5)
   text(5540,py,label,129);text(8550,py,val,137,ink,'end',True)
  text(5540,3670,'DRÁHA DVERÍ   /   850 mm',112,rust,bold=True)
  text(5540,3890,'Kolízia s krbom pri 90°.' if key.startswith('D4-R') else 'Krídlo a pánty overiť na mieste.',124,rust)
- text(5540,4290,'Rekonštrukcia podľa modelu.' if isL or isD else 'Návrhová geometria.',126,ink,bold=True)
- text(5540,4500,'Kóty sú zaokrúhlené na 1 mm.',119,muted)
- text(5540,4700,'Pred výrobou priestor zamerať.',119,muted)
- text(5540,4900,'Bez overenia požiarnych odstupov.',119,muted)
+ text(5540,4290,'Nad opierkou · 1140 × 250 mm' if ld else 'Rekonštrukcia podľa modelu.' if isL or isD else 'Návrhová geometria.',126,ink,bold=True)
+ text(5540,4500,'Spodná hrana 740 · vôľa 112 mm' if ld else 'Kóty sú zaokrúhlené na 1 mm.',119,muted)
+ if ld:
+  chaise=min(r[2] for r in sofa if r[6]>1500)
+  text(5540,4700,f'Leňoška – police min. {chaise-250} mm',119,rust)
+ else:text(5540,4700,'Pred výrobou priestor zamerať.',119,muted)
+ text(5540,4900,'Zamerať. Odstupy krbu neoverené.' if ld else 'Bez overenia požiarnych odstupov.',119,muted)
  svg.append('</svg>')
  (src/'svg'/(code+'.svg')).write_text(''.join(svg))

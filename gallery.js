@@ -1,7 +1,7 @@
 const fire = ['D4-S-K6','D4-S-K3','D4-R-K6','D4-R-K3','D7-S-K6','D7-S-K3','D7-R-K6','D7-R-K3']
 const archive = ['K3-70','K3-80','K6-70','K6-80','A-70','A-80','B-70','B-80','I1-70','I1-80','I1N-70','I1N-80']
 const d7 = ['D7-A-K3','D7-A-K6']
-const windowLayouts = ['L3-A','L3-C','L6-A','L6-C']
+const windowLayouts = ['L3-A','L3-C','L3-D','L6-A','L6-C','L6-D']
 const lighting = ['den','vecer']
 const seriesL = windowLayouts.flatMap(id=>lighting.map(light=>id+'-'+light))
 const bases = [...fire,...d7,'A-65',...archive,'A2-65','A2-70','A2-80',...windowLayouts]
@@ -59,7 +59,7 @@ if (!room) {
     <div class="switch">${pill('grid','Mriežka')}${pill('list','Zoznam')}</div></div>
     <div class="cards">${Object.entries(rooms).map(([key,r])=>`
       <a class="card" href="${key}/"><img src="${key}/preview/${r.variants[0]}-${r.views[0]}.jpg" alt="">
-      <div><h2>${r.name}</h2><span>${r===rooms.kuchyna?'7 tém · 50 záberov a výkresov · 65 v archíve · 10 pôdorysov':r.available ? bases.length+' podvariantov · 8 pohľadov · deň a večer · 30 pôdorysov' : r.variants.length+' '+(r.variants.length===3?'varianty':'variantov')+' · '+count(r)+' pohľadov'}</span></div>
+      <div><h2>${r.name}</h2><span>${r===rooms.kuchyna?'7 tém · 50 záberov a výkresov · 65 v archíve · 10 pôdorysov':r.available ? bases.length+' podvariantov · 8 pohľadov · deň a večer · 32 pôdorysov' : r.variants.length+' '+(r.variants.length===3?'varianty':'variantov')+' · '+count(r)+' pohľadov'}</span></div>
       <mark>${icon('arrow')}</mark></a>`).join('')}</div>`
   const buttons = main.querySelectorAll('button')
   function layout(i) {
@@ -235,7 +235,7 @@ if (!room) {
       const detail=document.querySelector('#details')
       detail.textContent=isFire
         ? seat+' · '+stove+' '+position+' · TV 70″'+(id.startsWith('D4-R')?' · Kolízia s dverami pri otvorení na 90°.':'')
-        : isL ? (side==='L3'?'Jedna leňoška':'Dve leňošky')+' · TV 70″'
+        : isL ? (side==='L3'?'Jedna leňoška':'Dve leňošky')+' · TV 70″'+(id.endsWith('-D')?' · Biela knižnica 25 cm po strop · dubový obklad pri okne':'')
         : d7.includes(id) ? seat+' · Stred TV '+(sofa==='K3'?'38,1':'50,6')+' cm vpravo'
         : isA ? (side==='A'?'A1 · TV na skrinke':'A2 · Dubové lamely po strop')+' · '+model+'″ · 2,50 m od TV'+(model==='65'?' · odporúčaná veľkosť':'')
         : side+' · TV '+model+'″'

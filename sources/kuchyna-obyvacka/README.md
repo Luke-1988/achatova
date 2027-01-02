@@ -55,7 +55,7 @@ Obnovia sa Living-room.html, Living-room-L.html, Living-room-D7.html, K3-K6-gale
 
 ## Jednotná sada kamier
 
-Pracovný export používa 30 podvariantov. Osvetlenie je samostatná voľba. Hlavná sada má vždy poradie `sofa vstup kuchyna sporak drez celok jedalen terasa`. Zachovaj pôvodné ID pre deň. Pre večer pridaj príponu `-vecer`. V sérii L sú obe prípony povinné. Archívne ID a historické priame odkazy ostávajú platné.
+Pracovný export používa 32 podvariantov. Osvetlenie je samostatná voľba. Hlavná sada má vždy poradie `sofa vstup kuchyna sporak drez celok jedalen terasa`. Zachovaj pôvodné ID pre deň. Pre večer pridaj príponu `-vecer`. V sérii L sú obe prípony povinné. Archívne ID a historické priame odkazy ostávajú platné.
 
 V priečinku zdrojov tejto miestnosti možno vyrenderovať napríklad večerný pohľad zo vstupu takto. Pre L použi priamo súbor zodpovedajúceho osvetlenia v models/rebuilt. Pri ostatných variantoch vynechaj pre deň premennú NIGHT. Pri každej úprave svetla alebo modelu vyber nový prázdny výstupný priečinok.
 
@@ -72,3 +72,17 @@ A1 používa pôvodné modely A70 a A80. Pre A2 spusti z priečinka zdrojov mies
 Pre A1 a A2 je pri vzdialenosti očí 2,50 m predvolená TV 65″ (16 : 9, šírka aktívnej plochy približne 144 cm, vodorovný uhol 32°). Modely A65 a A265 generuje scripts/a65.py po spustení scripts/a2.py. Pôvodné veľkosti 70″ a 80″ zostávajú v ponuke.
 
 Obe galérie čerpajú zo spoločného priestoru. Mapovanie kuchynských záberov na pracovné súbory je v [kitchen.json](kitchen.json).
+
+## L3-D a L6-D
+
+Sú odvodené zo zodpovedajúcich denných a večerných scén A. Pre každý záber sa používa rovnaká geometria a kamera zo spoločnej sady. Návrhový rozmer knižnice je 4208 × 250 × 2650 mm. Od steny za sedačkou ide od 90 po 4298 mm. Prvých 1140 mm začína vo výške 740 mm nad podlahou, aby ostala voľná opierka vysoká 628 mm. Ide o prispôsobenie existujúcej knižnice. Členenie políc je návrhové. Kotvenie horných polí, TV a konzolovej skrinky musí vyriešiť výrobca nábytku. Dubový panel na murive má 1590 × 28 × 2650 mm. Skrinka má korpus 1800 × 300 × 230 mm, čelá presahujú o 16 mm. Spodná hrana je vo výške 170 mm. Pôdorysy odvodzuje plans/draw.py zo spoločných prvkov A a kót doplnených v ld.py.
+
+```bash
+out=$(mktemp -d)
+for base in L3-A L6-A; do
+  for light in den vecer; do
+    WIDTH=1600 SPP=14 blender -b "models/rebuilt/$base-$light.blend" --python-exit-code 1 -P scripts/ld.py -- "$out" kuchyna sofa terasa celok vstup jedalen sporak drez okno krb
+  done
+done
+python scripts/finish_views.py "$out" "$out/gallery"
+```
